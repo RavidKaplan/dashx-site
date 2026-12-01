@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ravidkaplan.github.io/dashx-site/sitemap.xml

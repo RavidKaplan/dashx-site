@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
+<title>דשבורד ניהולי מהדוחות הקיימים שלכם | DashX</title>
+<meta name="description" content="DashX הופכת את הדוחות שאתם כבר מייצאים לדשבורדים ניהוליים: רווח והפסד, תקציב מול ביצוע ותחזית לכל יחידה. מותאם למבנה הארגון שלכם, בלי להחליף מערכות.">
+<link rel="canonical" href="https://ravidkaplan.github.io/dashx-site/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0E6B57">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="DashX">
+<meta property="og:title" content="דשבורד ניהולי מהדוחות הקיימים שלכם | DashX">
+<meta property="og:description" content="מייצאים את הדוח מהמערכת הקיימת, ואנחנו הופכים אותו לדשבורד רווח והפסד מתעדכן להנהלה, לאגפים ולכל מנהל יחידה.">
+<meta property="og:url" content="https://ravidkaplan.github.io/dashx-site/">
+<meta property="og:image" content="https://ravidkaplan.github.io/dashx-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="דוח ייצוא גולמי הופך לדשבורד רווח והפסד של DashX">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="fonts/frank-ruhl-libre-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ravidkaplan.github.io/dashx-site/#org",
+      "name": "DashX",
+      "url": "https://ravidkaplan.github.io/dashx-site/",
+      "logo": "https://ravidkaplan.github.io/dashx-site/apple-touch-icon.png",
+      "email": "ravidk50@gmail.com",
+      "telephone": "+972-50-711-7346",
+      "areaServed": "IL"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ravidkaplan.github.io/dashx-site/#site",
+      "name": "DashX",
+      "url": "https://ravidkaplan.github.io/dashx-site/",
+      "inLanguage": "he-IL",
+      "publisher": {"@id": "https://ravidkaplan.github.io/dashx-site/#org"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "DashX",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Windows Server",
+      "inLanguage": "he-IL",
+      "description": "מערכת דשבורדים ניהוליים שהופכת דוחות ייצוא קיימים (Excel או CSV) לדשבורדים של רווח והפסד, תקציב מול ביצוע ותחזית, עם הרשאות לפי מבנה הארגון.",
+      "featureList": "רווח והפסד לפי יחידה עסקית, תקציב מול ביצוע, תחזית לסוף שנה, השוואת תקופות, הרשאות לפי היררכיה ארגונית, ייצוא ל-PDF ושיתוף, התקנה בענן או בשרתי הארגון",
+      "provider": {"@id": "https://ravidkaplan.github.io/dashx-site/#org"}
+    }
+  ]
+}
+</script>
+
+<style>
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Plex Hebrew";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Plex Hebrew";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Plex Hebrew";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Plex Hebrew";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+
+:root{
+  --paper:#F5F7F6; --sheet:#FFFFFF; --ink:#16262B; --muted:#55666B;
+  --ledger:#0E6B57; --ledger-deep:#0A4F41; --mint:#E3F0EC;
+  --marker:#F5C542; --line:#D7DFDC; --loss:#B4452F;
+  --serif:"Frank Ruhl Libre",Georgia,serif;
+  --sans:"Plex Hebrew",system-ui,"Segoe UI",Arial,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(14,107,87,.15)}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--ledger-deep)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2rem)}
+.skip{position:fixed;top:.5rem;inset-inline-start:1rem;z-index:10;background:var(--sheet);padding:.5rem 1rem;border-radius:6px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(2.3rem,5.6vw,4.1rem);line-height:1.05;text-wrap:balance}
+h2{text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);margin-bottom:.9rem}
+h3{font-size:1.3rem;margin-bottom:.35rem}
+p{margin:0 0 1rem;max-width:62ch}
+.lead{font-size:clamp(1.1rem,1.6vw,1.25rem);color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.7rem 1.35rem;border-radius:10px;font:600 1rem/1 var(--sans);text-decoration:none;border:2px solid var(--ledger);transition:background-color .15s,color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--ledger);color:#fff}
+.btn-main:hover{background:var(--ledger-deep);border-color:var(--ledger-deep)}
+.btn-ghost{background:transparent;color:var(--ledger-deep)}
+.btn-ghost:hover{background:var(--mint)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:rgba(245,247,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.5rem;font:700 1.35rem/1 var(--serif);color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:1.6rem}
+.nav a{color:var(--ink);text-decoration:none;font-size:.98rem}
+.nav a:hover{color:var(--ledger)}
+.top .btn{min-height:42px;padding:.5rem 1rem}
+@media (max-width:820px){.nav{display:none}}
+
+/* hero */
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,6vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero h1{margin-bottom:1.25rem}
+.hero .lead{margin-bottom:1.75rem}
+.hero-note{margin-top:1.1rem;font-size:.95rem;color:var(--muted)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+/* the mock: sources flowing into a dashboard */
+.mock{position:relative;margin:0;min-width:0}
+.sources{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-bottom:.35rem}
+.src{display:inline-flex;align-items:center;gap:.4rem;background:var(--sheet);border:1px solid var(--line);border-radius:7px;padding:.35rem .6rem;font-size:.8rem;color:var(--ink);box-shadow:0 4px 14px -10px rgba(22,38,43,.5)}
+.src i{width:18px;height:22px;border-radius:3px;display:grid;place-items:center;font:600 .52rem/1 var(--sans);color:#fff;font-style:normal}
+.src .x{background:#1D6F42}.src .c{background:#55666B}.src .e{background:#2B5B84}
+.pipe{display:flex;flex-direction:column;align-items:center;gap:.3rem;margin-bottom:.6rem}
+.pipe::before{content:"";width:2px;height:16px;background:repeating-linear-gradient(var(--ledger) 0 4px,transparent 4px 7px)}
+.adapter{display:flex;align-items:center;gap:.45rem;background:var(--ink);color:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:600}
+.adapter b{color:var(--marker);font-weight:600}
+.app{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 22px 50px -28px rgba(22,38,43,.55)}
+.app-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .8rem;border-bottom:1px solid var(--line);background:#F0F4F2;font-size:.78rem;color:var(--muted)}
+.app-bar .who-am{display:flex;align-items:center;gap:.4rem;color:var(--ink);font-weight:600}
+.app-bar .who-am span{width:22px;height:22px;border-radius:50%;background:var(--ledger);color:#fff;display:grid;place-items:center;font-size:.7rem}
+.app-body{display:grid;grid-template-columns:118px 1fr}
+.side{border-inline-end:1px solid var(--line);padding:.7rem .5rem;font-size:.8rem;background:#FAFCFB}
+.side p{margin:.1rem .4rem .45rem;color:var(--muted);font-size:.72rem}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{padding:.32rem .5rem;border-radius:6px;color:var(--ink)}
+.side li.on{background:var(--mint);color:var(--ledger-deep);font-weight:600;box-shadow:inset -3px 0 0 var(--ledger)}
+.side li.lock{color:#9AA8AC}
+.main-pane{padding:.85rem .9rem .9rem;min-width:0}
+.pane-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.7rem}
+.pane-head strong{font-family:var(--serif);font-size:1.12rem}
+.chips{display:flex;gap:.3rem}
+.chips span{font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:.12rem .5rem;color:var(--muted)}
+.chips span.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.75rem}
+.kpi{background:#F7FAF9;border-radius:7px;padding:.5rem .6rem}
+.kpi small{display:block;color:var(--muted);font-size:.72rem;line-height:1.3}
+.kpi b{display:block;font-size:1.15rem;line-height:1.35}
+.kpi em{display:block;font-style:normal;font-size:.7rem;font-weight:600;color:var(--ledger);white-space:nowrap}
+.kpi small{white-space:nowrap}
+.kpi.neg em{color:var(--loss)}
+.panels{display:grid;grid-template-columns:1.2fr 1fr;gap:.6rem}
+.panel{border:1px solid var(--line);border-radius:7px;padding:.55rem .6rem}
+.panel h4{margin:0 0 .35rem;font:600 .76rem/1.3 var(--sans);color:var(--ink)}
+.legend{display:flex;gap:.7rem;font-size:.68rem;color:var(--muted);margin-top:.25rem}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-inline-end:.25rem;vertical-align:middle}
+.top5{list-style:none;margin:0;padding:0;font-size:.72rem}
+.top5 li{display:grid;grid-template-columns:3.2rem 1fr;align-items:center;gap:.4rem;padding:.17rem 0}
+.top5 .track{height:7px;border-radius:4px;background:#EDF2F0;overflow:hidden}
+.top5 .fill{display:block;height:100%;border-radius:4px;background:var(--ledger)}
+.top5 li.over .fill{background:var(--loss)}
+.flag{margin-top:.6rem;display:flex;align-items:center;gap:.45rem;font-size:.74rem;background:#FDF5DC;border:1px solid #F1DE9C;border-radius:6px;padding:.35rem .55rem}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--loss);flex:none}
+@media (max-width:560px){
+  .app-body{grid-template-columns:1fr}.side{display:none}
+  .app-bar>span:last-child{display:none}
+  .panels{grid-template-columns:1fr}
+  .kpi b{font-size:1rem}
+  .src:nth-child(n+3){display:none}
+}
+
+/* sections */
+section{padding:clamp(3.5rem,7vw,6rem) 0}
+.band{background:var(--sheet);border-block:1px solid var(--line)}
+.intro{max-width:46rem;margin-bottom:2.5rem}
+
+/* steps: a real sequence */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.steps li{position:relative;padding-block:1.5rem;padding-inline:0 1.5rem;border-top:2px solid var(--ink);counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:700 2.6rem/1 var(--serif);color:var(--ledger);margin-bottom:.6rem}
+.steps li+li{padding-inline-start:1.5rem;border-inline-start:1px solid var(--line)}
+.steps p{font-size:1rem;color:var(--muted);margin:0}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.steps{grid-template-columns:1fr}.steps li+li{border-inline-start:0;padding-inline-start:0}}
+
+/* before / after */
+.compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sheet)}
+.compare>div{padding:1.6rem 1.75rem}
+.compare h3{font-size:1.2rem;margin-bottom:.9rem}
+.compare ul{margin:0;padding:0;list-style:none}
+.compare li{padding:.6rem 0;border-top:1px solid var(--line)}
+.compare .old{background:#FBFAF4}
+.compare .old h3{background:linear-gradient(transparent 55%,rgba(245,197,66,.6) 55%);display:inline}
+.compare .new{background:var(--mint)}
+.compare .old h3+ul,.compare .new h3+ul{margin-top:.9rem}
+@media (max-width:760px){.compare{grid-template-columns:1fr}}
+
+/* flexibility */
+.flex{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.flex-list{margin:0}
+.flex-list div{padding:1rem 0;border-top:1px solid var(--line)}
+.flex-list div:first-child{border-top:2px solid var(--ink)}
+.flex-list dt{font-weight:600;font-size:1.08rem}
+.flex-list dd{margin:0;color:var(--muted)}
+@media (max-width:900px){.flex{grid-template-columns:1fr}}
+
+/* hierarchy */
+.org{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.tree{list-style:none;margin:0;padding:0}
+.tree ul{list-style:none;margin:0;padding-inline-start:1.4rem;border-inline-start:2px solid var(--line)}
+.tree li{position:relative;padding:.35rem 0}
+.tree ul>li::before{content:"";position:absolute;inset-inline-start:-1.4rem;top:1.25rem;width:1.1rem;border-top:2px solid var(--line)}
+.node{display:inline-flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:.45rem .85rem}
+.node b{font-weight:600}
+.node small{color:var(--muted);font-size:.82rem;line-height:1.4}
+.node.top-node{background:var(--ink);color:#fff;border-color:var(--ink)}
+.node.top-node small{color:#C9D6D3}
+.node.mine{border-color:var(--ledger);box-shadow:inset 0 0 0 1px var(--ledger)}
+@media (max-width:900px){.org{grid-template-columns:1fr}}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem}
+.features div{padding:1.15rem 0;border-top:1px solid var(--line)}
+.features h3{font-family:var(--sans);font-weight:600;font-size:1.08rem}
+.features p{color:var(--muted);font-size:1rem;margin:0}
+@media (max-width:760px){.features{grid-template-columns:1fr}}
+
+/* audiences */
+.who{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:0 0 1.5rem}
+.who li{border:1px solid var(--ink);border-radius:999px;padding:.45rem 1rem;font-weight:600;font-size:.98rem}
+
+/* faq */
+.faq{max-width:50rem}
+.faq details{border-top:1px solid var(--line);padding:.2rem 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:1rem 0;font-weight:600;font-size:1.08rem;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 1.4rem/1 var(--serif);color:var(--ledger)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted)}
+
+/* closing */
+.closing{background:var(--ink);color:#fff}
+.closing h2{color:#fff}
+.closing p{color:#C9D6D3}
+.closing .btn-main{background:var(--marker);border-color:var(--marker);color:var(--ink)}
+.closing .btn-main:hover{background:#FFD565;border-color:#FFD565}
+.closing .btn-ghost{color:#fff;border-color:#fff}
+.closing .btn-ghost:hover{background:rgba(255,255,255,.1)}
+footer{background:var(--ink);color:#9FB2AE;font-size:.9rem;padding:1.5rem 0 2rem;border-top:1px solid #2B3D42}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+footer a{color:#C9D6D3}
+.contact{display:flex;gap:1.2rem;flex-wrap:wrap}
+
+/* floating whatsapp on mobile */
+.wa-float{display:none}
+@media (max-width:640px){
+  .wa-float{display:flex;position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:6;width:56px;height:56px;border-radius:50%;background:var(--ledger);color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .wa-float svg{width:28px;height:28px}
+  .top .btn{display:none}
+}
+
+/* ===== motion =====
+   Tokens from the animate skill. Hidden start states apply only with JS on,
+   so content is always visible to crawlers and no-JS visitors. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+
+/* reading-progress bar, native scroll-driven animation (no JS) */
+.progress{position:fixed;top:0;inset-inline:0;height:3px;background:var(--marker);transform-origin:right;transform:scaleX(0);z-index:7;pointer-events:none}
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion:no-preference){.progress{animation:grow-x linear both;animation-timeline:scroll(root)}}
+}
+
+/* header gains depth once the page scrolls */
+.top{transition:box-shadow .25s ease,background-color .25s ease}
+.top[data-scrolled]{box-shadow:0 8px 24px -18px rgba(22,38,43,.6);background:rgba(245,247,246,.97)}
+
+/* hero backdrop: ledger grid fading out from the mock, plus a soft glow */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 55% 65% at 28% 50%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 28% 50%,#000 15%,transparent 72%);opacity:.6}
+.hero::after{content:"";position:absolute;z-index:-1;width:560px;height:560px;left:4%;top:12%;border-radius:50%;background:radial-gradient(circle,rgba(14,107,87,.16),transparent 65%);filter:blur(10px)}
+@media (max-width:900px){.hero::before{-webkit-mask-image:radial-gradient(ellipse 90% 45% at 50% 75%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 90% 45% at 50% 75%,#000 10%,transparent 70%)}.hero::after{left:-20%;top:45%}}
+
+/* pointer tilt on the mock (set from JS, fine pointers only) */
+.mock{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
+
+/* adapter pipe: a pulse travels down each time a new export "arrives" */
+.pipe{position:relative}
+.pipe::after{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--marker);opacity:0}
+.adapter{position:relative}
+.adapter::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--marker);opacity:0}
+
+/* compare: strike on the old way, ticks on the new */
+.compare .old li span{background:linear-gradient(var(--loss),var(--loss)) no-repeat right 55%/0% 1.5px}
+.compare .new li{display:flex;gap:.55rem;align-items:baseline}
+.tick{width:16px;height:16px;flex:none;align-self:center;fill:none;stroke:var(--ledger);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tick path{stroke-dasharray:20;stroke-dashoffset:0}
+
+/* steps: the rule above them draws in reading order */
+.steps{position:relative}
+.steps li{border-top-color:var(--line)}
+.steps::before{content:"";position:absolute;top:0;inset-inline:0;height:2px;background:var(--ink);transform-origin:right;z-index:1}
+
+/* closing chart */
+.closing{position:relative;overflow:hidden;isolation:isolate}
+.closing-chart{position:absolute;inset:auto 0 0 0;width:100%;height:70%;z-index:-1;fill:none;stroke:var(--marker);stroke-width:3;opacity:.22;vector-effect:non-scaling-stroke}
+.closing-chart path{stroke-dasharray:1600;stroke-dashoffset:0}
+
+/* buttons: press feedback everywhere, lift only on real hover */
+.btn{transition:background-color .15s ease,color .15s ease,transform .16s var(--ease-out),box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .btn-main:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(14,107,87,.8)}
+  .who li{transition:background-color .2s ease,color .2s ease}
+  .who li:hover{background:var(--ink);color:#fff}
+  .node{transition:transform .2s var(--ease-out),border-color .2s ease}
+  .node:hover{transform:translateX(-3px);border-color:var(--ledger)}
+}
+
+/* faq: smooth open where supported, + turns into × */
+.faq summary::after{content:"+";display:inline-block;width:1em;height:1em;flex:none;text-align:center;line-height:1;transition:transform .25s var(--ease-out)}
+.faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+@supports (interpolate-size: allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  .faq details::details-content{height:0;overflow:clip;transition:height .3s var(--ease-out),content-visibility .3s allow-discrete}
+  .faq details[open]::details-content{height:auto}
+}
+
+@keyframes grow-x{from{transform:scaleX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise-clip{from{opacity:0;clip-path:inset(-.3em -.3em 100% -.3em);transform:translateY(.35em)}to{clip-path:inset(-.3em -.3em -.3em -.3em)}}
+@keyframes land{from{opacity:0;transform:translateY(-18px) scale(.96)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,420)}}
+@keyframes pulse-down{0%{opacity:0;transform:translateY(-4px)}4%{opacity:1}12%{opacity:1;transform:translateY(18px)}15%,100%{opacity:0;transform:translateY(18px)}}
+@keyframes ring{0%,12%{opacity:0;transform:scale(.96)}16%{opacity:.9}26%,100%{opacity:0;transform:scale(1.12)}}
+@keyframes ring-once{0%{box-shadow:inset 0 0 0 1px var(--ledger),0 0 0 0 rgba(14,107,87,.45)}100%{box-shadow:inset 0 0 0 1px var(--ledger),0 0 0 12px rgba(14,107,87,0)}}
+
+@media (prefers-reduced-motion:no-preference){
+  /* hero: one orchestrated entrance. Lead = headline, support = copy and CTAs,
+     then the mock explains the product: files land, pulse, dashboard rises. */
+  .js .hero h1{animation:rise-clip .9s var(--ease-out) both}
+  .js .hero .lead{animation:rise .7s .14s var(--ease-out) both}
+  .js .hero .actions{animation:rise .6s .24s var(--ease-out) both}
+  .js .hero-note{animation:fade .6s .34s ease-out both}
+  .js .src{animation:land .55s var(--ease-out) both}
+  .js .src:nth-child(1){animation-delay:.35s}.js .src:nth-child(2){animation-delay:.43s}.js .src:nth-child(3){animation-delay:.49s}.js .src:nth-child(4){animation-delay:.53s}
+  .js .pipe{animation:fade .4s .7s ease-out both}
+  .js .pipe::after{animation:pulse-down 7s 1s var(--ease-out) 4}
+  .js .adapter::after{animation:ring 7s 1s ease-out 4}
+  .js .app{animation:rise .8s .85s var(--ease-out) both}
+  .js .trend-line{stroke-dasharray:420;--len:420;animation:draw 1.2s 1.3s var(--ease-in-out) both}
+  .js .top5 .fill{transform-origin:right;animation:grow-x .8s 1.35s var(--ease-out) both}
+  .js .top5 li:nth-child(2) .fill{animation-delay:1.41s}.js .top5 li:nth-child(3) .fill{animation-delay:1.46s}.js .top5 li:nth-child(4) .fill{animation-delay:1.5s}.js .top5 li:nth-child(5) .fill{animation-delay:1.53s}
+  .js .flag{animation:rise .6s 1.9s var(--ease-out) both}
+  .js .wa-float{animation:rise .5s 2.2s var(--ease-out) both}
+
+  /* scroll reveals: fire once, each section has its own meaning */
+  .js .steps::before{transform:scaleX(0);transition:transform 1.1s var(--ease-in-out)}
+  .js .steps[data-visible]::before{transform:scaleX(1)}
+  .js .steps li{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+  .js .steps[data-visible] li{opacity:1;transform:none}
+  .js .steps li:nth-child(2){transition-delay:.22s}.js .steps li:nth-child(3){transition-delay:.44s}.js .steps li:nth-child(4){transition-delay:.66s}
+
+  .js .compare .old li span{transition:background-size .5s var(--ease-in-out),color .5s ease}
+  .js .compare[data-visible] .old li span{background-size:100% 1.5px;color:var(--muted)}
+  .js .compare .old li:nth-child(2) span{transition-delay:.08s}.js .compare .old li:nth-child(3) span{transition-delay:.14s}.js .compare .old li:nth-child(4) span{transition-delay:.18s}
+  .js .compare .new li{opacity:0;transform:translateX(-10px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+  .js .compare[data-visible] .new li{opacity:1;transform:none;transition-delay:.45s}
+  .js .compare[data-visible] .new li:nth-child(2){transition-delay:.53s}.js .compare[data-visible] .new li:nth-child(3){transition-delay:.59s}.js .compare[data-visible] .new li:nth-child(4){transition-delay:.63s}
+  .js .tick path{stroke-dashoffset:20;transition:stroke-dashoffset .45s var(--ease-out)}
+  .js .compare[data-visible] .tick path{stroke-dashoffset:0;transition-delay:.6s}
+
+  .js .flex-list>div,.js .features>div{opacity:0;transform:translateY(12px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out)}
+  .js [data-visible]>div{opacity:1;transform:none}
+  .js [data-visible]>div:nth-child(2){transition-delay:.06s}.js [data-visible]>div:nth-child(3){transition-delay:.11s}.js [data-visible]>div:nth-child(4){transition-delay:.15s}.js [data-visible]>div:nth-child(5){transition-delay:.18s}.js [data-visible]>div:nth-child(6){transition-delay:.2s}.js [data-visible]>div:nth-child(n+7){transition-delay:.22s}
+
+  .js .tree .node{opacity:0;transform:translateX(8px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+  .js .tree[data-visible] .node{opacity:1;transform:none}
+  .js .tree[data-visible] .d1{transition-delay:.18s}.js .tree[data-visible] .d2{transition-delay:.34s}
+  .js .tree[data-visible] .mine{animation:ring-once 1s 1s ease-out 2}
+
+  .js .who li{opacity:0;transform:scale(.96);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
+  .js .who[data-visible] li{opacity:1;transform:none}
+  .js .who[data-visible] li:nth-child(2){transition-delay:.04s}.js .who[data-visible] li:nth-child(3){transition-delay:.08s}.js .who[data-visible] li:nth-child(4){transition-delay:.11s}.js .who[data-visible] li:nth-child(5){transition-delay:.14s}.js .who[data-visible] li:nth-child(n+6){transition-delay:.16s}
+
+  .js .closing-chart path{stroke-dashoffset:1600;transition:stroke-dashoffset 2.2s var(--ease-in-out)}
+  .js .closing-chart[data-visible] path{stroke-dashoffset:0}
+}
+/* reduced motion: same moments, opacity only, no travel */
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal]>*{transition:opacity .4s ease}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="DashX, דף הבית">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0E6B57"/><rect x="7" y="17" width="4" height="8" rx="1" fill="#fff"/><rect x="14" y="11" width="4" height="14" rx="1" fill="#fff"/><rect x="21" y="7" width="4" height="18" rx="1" fill="#F5C542"/></svg>
+      DashX
+    </a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="#how">איך זה עובד</a>
+      <a href="#flex">גמישות</a>
+      <a href="#hierarchy">הרשאות</a>
+      <a href="#features">מה רואים בדשבורד</a>
+      <a href="#faq">שאלות נפוצות</a>
+    </nav>
+    <a class="btn btn-main" href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20DashX" rel="noopener">לשיחה בוואטסאפ</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <h1 id="h1">דשבורד ניהולי מהדוחות שכבר יש לכם</h1>
+        <p class="lead">הדוחות כבר אצלכם. אנחנו הופכים אותם לדשבורדים ניהוליים שמתעדכנים לבד, בנויים לפי המבנה, המדדים והשפה של הארגון שלכם. ההנהלה רואה את כל התמונה, וכל מנהל רואה את היחידה שלו. בלי להחליף מערכת ובלי לשנות אף תהליך.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20DashX" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            לתיאום שיחת אפיון
+          </a>
+          <a class="btn btn-ghost" href="mailto:ravidk50@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20DashX">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            לשלוח מייל
+          </a>
+        </div>
+        <p class="hero-note">עובדים עם כל מערכת שמייצאת Excel או CSV: הנהלת חשבונות, ERP, תמחיר, שכר ותקציב.</p>
+      </div>
+
+      <figure class="mock" aria-label="דוגמה: כמה דוחות ממערכות שונות נכנסים למתאם והופכים לדשבורד של סניף">
+        <div class="sources" aria-hidden="true">
+          <span class="src"><i class="x">XLS</i>הנהלת_חשבונות.xlsx</span>
+          <span class="src"><i class="c">CSV</i>תקציב_2026.csv</span>
+          <span class="src"><i class="e">ERP</i>מכירות_לפי_סניף</span>
+          <span class="src"><i class="c">CSV</i>שכר_אוקטובר.csv</span>
+        </div>
+        <div class="pipe" aria-hidden="true"><span class="adapter">מתאם <b>DashX</b> שנבנה לפורמט שלכם</span></div>
+
+        <div class="app">
+          <div class="app-bar" aria-hidden="true">
+            <span class="who-am"><span>ד</span>דנה, מנהלת אזור צפון</span>
+            <span>עודכן היום, 07:02, מהייצוא האוטומטי</span>
+          </div>
+          <div class="app-body">
+            <div class="side" aria-hidden="true">
+              <p>היחידות שלי</p>
+              <ul>
+                <li>כל האזור</li>
+                <li class="on">סניף חיפה</li>
+                <li>סניף עפולה</li>
+                <li>סניף כרמיאל</li>
+                <li class="lock">מטה, נעול</li>
+              </ul>
+            </div>
+            <div class="main-pane">
+              <div class="pane-head">
+                <strong>סניף חיפה</strong>
+                <span class="chips" aria-hidden="true"><span>חודש</span><span class="on">מתחילת שנה</span><span>מול אשתקד</span></span>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><small>הכנסות השנה</small><b class="num" data-count="4.86" data-prefix="₪" data-suffix="M" data-dec="2">₪4.86M</b><em><span class="num">+7%</span> מול אשתקד</em></div>
+                <div class="kpi neg"><small>הוצאות מול תקציב</small><b class="num" data-count="103" data-suffix="%" data-dec="0">103%</b><em>חריגה <span class="num">₪118K</span></em></div>
+                <div class="kpi"><small>רווח צפוי לשנה</small><b class="num" data-count="912" data-prefix="₪" data-suffix="K" data-dec="0">₪912K</b><em>ביצוע ותחזית</em></div>
+              </div>
+              <div class="panels">
+                <div class="panel">
+                  <h4>רווח חודשי: ביצוע מול תקציב</h4>
+                  <svg viewBox="0 0 260 96" role="img" aria-label="גרף קווים: הרווח בפועל מול התקציב, ינואר עד דצמבר">
+                    <g stroke="#E6ECEA"><line x1="0" y1="20.5" x2="260" y2="20.5"/><line x1="0" y1="50.5" x2="260" y2="50.5"/><line x1="0" y1="80.5" x2="260" y2="80.5"/></g>
+                    <polyline points="5,62 28,58 51,55 74,52 97,50 120,47 143,45 166,43 189,41 212,39 235,37 255,35" fill="none" stroke="#B9C6C2" stroke-width="2" stroke-dasharray="4 4"/>
+                    <polyline class="trend-line" points="5,66 28,60 51,63 74,49 97,52 120,41 143,46 166,38 189,44 212,31" fill="none" stroke="#0E6B57" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+                    <polyline points="212,31 235,30 255,27" fill="none" stroke="#0E6B57" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+                    <circle cx="212" cy="31" r="3.5" fill="#0E6B57"/>
+                  </svg>
+                  <div class="legend" aria-hidden="true"><span><i style="background:#0E6B57"></i>ביצוע</span><span><i style="background:#B9C6C2"></i>תקציב</span><span><i style="background:repeating-linear-gradient(90deg,#0E6B57 0 2px,transparent 2px 4px)"></i>תחזית</span></div>
+                </div>
+                <div class="panel">
+                  <h4>ההוצאות הגדולות</h4>
+                  <ul class="top5">
+                    <li class="over"><span>שכר</span><span class="track"><span class="fill" style="width:96%"></span></span></li>
+                    <li><span>שכירות</span><span class="track"><span class="fill" style="width:62%"></span></span></li>
+                    <li><span>מלאי</span><span class="track"><span class="fill" style="width:55%"></span></span></li>
+                    <li><span>שיווק</span><span class="track"><span class="fill" style="width:31%"></span></span></li>
+                    <li><span>אחזקה</span><span class="track"><span class="fill" style="width:18%"></span></span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="flag">שכר באוקטובר: 14% מעל התקציב, שלושה חודשים ברציפות</div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how" class="band" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="how-h">איך זה עובד: מתחילים מהצרכים שלכם</h2>
+        <p class="lead">אין שני ארגונים עם אותם דוחות ואותן שאלות. לכן כל פרויקט מתחיל בשיחת אפיון, ורק אחרי שהבנו מה ההנהלה והמנהלים צריכים לראות, אנחנו בונים.</p>
+      </div>
+      <ol class="steps" data-reveal>
+        <li><h3>שיחת אפיון</h3><p>מכירים את המבנה הארגוני, הדוחות שיש היום, ההחלטות שמתקבלות מהם ומה חסר בהם.</p></li>
+        <li><h3>דוח לדוגמה</h3><p>אתם שולחים ייצוא אחד, ואנחנו מראים לכם אותו כדשבורד על הנתונים האמיתיים שלכם.</p></li>
+        <li><h3>מתאם ודשבורדים מותאמים</h3><p>בונים מתאם לפורמט שלכם, מגדירים מדדים, תצוגות והרשאות לפי תפקיד, ומתקנים עד שזה בדיוק נכון.</p></li>
+        <li><h3>עולים לאוויר וממשיכים יחד</h3><p>מכאן כל ייצוא מעדכן את הדשבורדים לבד. דוח חדש, יחידה חדשה או שאלה חדשה? מוסיפים.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="cmp-h">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="cmp-h">מדוחות של פעם לתמונה ניהולית אחת</h2>
+        <p class="lead">רוב הארגונים עדיין מנהלים ישיבות הנהלה מגיליונות שמישהו מכין ידנית בכל חודש. זה עובד, עד שמישהו צריך מספר אחר.</p>
+      </div>
+      <div class="compare" data-reveal>
+        <div class="old">
+          <h3>היום</h3>
+          <ul>
+            <li><span>מישהו משקיע ימים בכל חודש בהעתקה, סיכום ועיצוב של דוחות</span></li>
+            <li><span>מנהלי יחידות מקבלים קבצים במייל, כל אחד בגרסה אחרת</span></li>
+            <li><span>השוואה לתקציב או לשנה קודמת דורשת עוד גיליון</span></li>
+            <li><span>חריגות מתגלות בדיעבד, בישיבה של סוף הרבעון</span></li>
+          </ul>
+        </div>
+        <div class="new">
+          <h3>עם DashX</h3>
+          <ul>
+            <li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>הייצוא הופך לדשבורד בלי עבודה ידנית</li>
+            <li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>כל מנהל נכנס ורואה את הנתונים העדכניים של היחידה שלו</li>
+            <li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>תקציב מול ביצוע, תחזית ושנה קודמת באותו מסך</li>
+            <li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>חריגה מסומנת בחודש שבו היא קורית</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="flex" class="band" aria-labelledby="flex-h">
+    <div class="wrap flex">
+      <div>
+        <h2 id="flex-h">גמישים: המערכת מתאימה את עצמה אליכם</h2>
+        <p class="lead">רוב כלי ה-BI מבקשים מהארגון להתאים את עצמו לכלי. אצלנו זה הפוך. אנחנו לומדים איך אתם עובדים, ובונים את DashX סביב זה.</p>
+        <p>נשמח לשבת איתכם ולאפיין את מה שנכון לארגון שלכם, גם אם עוד לא ברור לכם מה בדיוק אתם צריכים. בשביל זה יש שיחת אפיון.</p>
+      </div>
+      <dl class="flex-list" data-reveal>
+        <div><dt>כל פורמט דוח</dt><dd>גם דוח עם עמודה לכל חודש, שורות סיכום וכותרות כפולות. המתאם יודע לקרוא אותו כמו שהוא.</dd></div>
+        <div><dt>כל מבנה ארגוני</dt><dd>סניפים, אזורים, פרויקטים, מחלקות או חברות בנות, בכמה רמות שצריך.</dd></div>
+        <div><dt>המדדים שלכם</dt><dd>ההגדרות של הכנסה, הוצאה ורווח לפי הסיווגים אצלכם, ולא לפי תבנית כללית.</dd></div>
+        <div><dt>תצוגה לפי תפקיד</dt><dd>מה שההנהלה צריכה בישיבה שונה ממה שמנהל סניף צריך ביום ראשון בבוקר.</dd></div>
+        <div><dt>התקנה לפי המדיניות שלכם</dt><dd>בענן, על השרתים שלכם או ברשת פנימית סגורה. הכל אפשרי.</dd></div>
+        <div><dt>גדלים איתכם</dt><dd>יחידה חדשה מופיעה בדוח? היא מקבלת דשבורד ומשתמש אוטומטית. צריך דוח נוסף? בונים לו מתאם.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="hierarchy" aria-labelledby="org-h">
+    <div class="wrap org">
+      <div>
+        <h2 id="org-h">כל מנהל רואה את מה שבאחריותו</h2>
+        <p class="lead">DashX בנויה לארגונים עם מבנה ניהולי היררכי. ההנהלה רואה את התמונה המלאה, מנהל אגף רואה את היחידות שלו, ומנהל סניף, מחלקה או פרויקט רואה רק את מה שלו.</p>
+        <p>ההרשאות נאכפות בשרת, לא רק במסך. אם צריך, מנהל מערכת יכול לפתוח למנהל צפייה ביחידה נוספת בלחיצה, ויומן פעולות מתעד כל כניסה והעלאה.</p>
+      </div>
+      <ul class="tree" data-reveal aria-label="דוגמה למבנה הרשאות">
+        <li><span class="node top-node d0"><b>הנהלה ראשית</b><small>כל הארגון, כל היחידות</small></span>
+          <ul>
+            <li><span class="node d1"><b>אגף קמעונאות</b><small>כל הסניפים של האגף</small></span>
+              <ul>
+                <li><span class="node d2 mine"><b>מנהלת סניף חיפה</b><small>רק סניף חיפה</small></span></li>
+                <li><span class="node d2"><b>מנהל סניף ת"א</b><small>רק סניף ת"א</small></span></li>
+              </ul>
+            </li>
+            <li><span class="node d1"><b>אגף תפעול</b><small>המחלקות של האגף</small></span>
+              <ul>
+                <li><span class="node d2"><b>מנהל לוגיסטיקה</b><small>הלוגיסטיקה, וצפייה במחסן שנפתחה לו</small></span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features" class="band" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="feat-h">מה רואים בדשבורד</h2>
+        <p class="lead">הדשבורדים נבנים סביב השאלות שעולות בישיבת הנהלה, בעברית ומימין לשמאל.</p>
+      </div>
+      <div class="features" data-reveal>
+        <div><h3>רווח והפסד לכל יחידה עסקית</h3><p>דשבורד לארגון כולו ודשבורד נפרד לכל יחידה, אגף, סניף או חברת בת.</p></div>
+        <div><h3>תקציב מול ביצוע</h3><p>מתחילת השנה ולכל חודש, עם סימון ברור של כל סעיף שחורג.</p></div>
+        <div><h3>תחזית לסוף השנה</h3><p>ביצוע עד החודש האחרון ותחזית אחריו, לצד התוכנית השנתית.</p></div>
+        <div><h3>השוואת תקופות</h3><p>רבעון מול אותו רבעון אשתקד, או חודש מול החודש שלפניו.</p></div>
+        <div><h3>ניתוחי הוצאות ופילוחים</h3><p>לאן הכסף הולך, לפי סעיף, יחידה, אגף או תקופה. מזהים מגמות ומוקדי עלות במבט אחד.</p></div>
+        <div><h3>נתונים חסרים מסומנים</h3><p>חודש בלי נתונים מוצג כחסר, לא כאפס, כדי שאף החלטה לא תתקבל על מספר שגוי.</p></div>
+        <div><h3>PDF ושיתוף בוואטסאפ ובמייל</h3><p>מוציאים דשבורד לישיבה בלחיצה ושולחים למי שצריך.</p></div>
+        <div><h3>בענן או אצלכם, לבחירתכם</h3><p>DashX יכולה לרוץ בענן, או על שרתים ברשת הפנימית של הארגון, כך שהנתונים לא יוצאים החוצה. בוחרים מה שמתאים למדיניות שלכם.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="who-h">למי DashX מתאימה</h2>
+        <p class="lead">לכל ארגון שיש לו כמה יחידות, כמה מנהלים ודוחות שמוכנים היום ביד.</p>
+      </div>
+      <ul class="who" data-reveal>
+        <li>רשתות קמעונאות ומסעדות</li>
+        <li>קבוצות וחברות אחזקה</li>
+        <li>רשתות מרפאות ובריאות</li>
+        <li>רשתות חינוך ומכללות</li>
+        <li>חברות בנייה, רווח לפי פרויקט</li>
+        <li>מפעלים ומרכזי רווח</li>
+        <li>רשויות ותאגידים עירוניים</li>
+        <li>עמותות, לפי תוכנית</li>
+        <li>מלונות ונופש</li>
+        <li>קיבוצים ומושבים</li>
+      </ul>
+      <p>DashX נולדה מעבודה עם ארגון שמנהל 17 יחידות עסקיות מתוך ייצוא חודשי אחד. אותו עיקרון מתאים לכל מערכת ולכל מבנה ארגוני: סניפים, פרויקטים, מחלקות או חברות בנות.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="band" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">שאלות נפוצות</h2>
+      <div class="faq">
+        <details open>
+          <summary>צריך להחליף או לשנות את מערכת הנהלת החשבונות?</summary>
+          <p>לא. DashX עובדת מהדוחות שאתם כבר מייצאים. אנחנו בונים מתאם לפורמט הקיים, ואתם ממשיכים לעבוד בדיוק כמו היום.</p>
+        </details>
+        <details>
+          <summary>אפשר לבנות דשבורדים שמותאמים בדיוק לנו?</summary>
+          <p>כן, ככה אנחנו עובדים. כל לקוח מתחיל בשיחת אפיון, והמדדים, התצוגות וההרשאות נבנים לפי מה שעלה בה. אם בהמשך הצרכים משתנים, מעדכנים.</p>
+        </details>
+        <details>
+          <summary>מאילו מערכות אפשר לעבוד?</summary>
+          <p>מכל מערכת שמייצאת Excel או CSV, כולל מערכות הנהלת חשבונות, תמחיר, ERP ותקציב. אם יש לכם דוח שמישהו מסכם היום ידנית, כנראה שאפשר להפוך אותו לדשבורד.</p>
+        </details>
+        <details>
+          <summary>במה DashX שונה מ-Power BI?</summary>
+          <p>Power BI הוא כלי שמישהו בארגון צריך ללמוד, לבנות בו ולתחזק אותו. ב-DashX אנחנו בונים את המתאם ואת הדשבורדים בשבילכם, בעברית, עם הרשאות לפי מבנה הארגון, ואתם רק מייצאים את הדוח.</p>
+        </details>
+        <details>
+          <summary>איפה המערכת מותקנת, ומה עם אבטחת הנתונים?</summary>
+          <p>איפה שנוח לכם. DashX יכולה לרוץ בענן, או על שרתים בתוך הרשת הפנימית שלכם, בלי שהנתונים יוצאים מהארגון. בכל מצב ההרשאות נאכפות בשרת, וכל כניסה והעלאה מתועדות.</p>
+        </details>
+        <details>
+          <summary>כמה זמן לוקח להתחיל?</summary>
+          <p>זה תלוי במספר הדוחות ובמבנה שלהם. מתחילים מדוח אחד לדוגמה: אתם שולחים ייצוא, אנחנו בונים את המתאם ומראים לכם את הדשבורד על הנתונים שלכם.</p>
+        </details>
+        <details>
+          <summary>מה קורה כשהפורמט של הדוח משתנה?</summary>
+          <p>מעדכנים את המתאם. אם קובץ מגיע חסר או שגוי, הנתונים הקודמים נשארים בתוקף והמנהלים מקבלים התראה במייל.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="cta-h">
+    <svg class="closing-chart" data-reveal viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250 C120 240 180 200 260 210 S420 150 500 165 640 120 720 130 860 70 940 85 1100 40 1200 30"/></svg>
+    <div class="wrap">
+      <h2 id="cta-h">בואו נאפיין יחד מה הארגון שלכם צריך</h2>
+      <p class="lead">ספרו לנו איך נראים הדוחות אצלכם היום ומי צריך לראות מה. נחזור אליכם עם הצעה לדשבורדים, ואם תרצו, נבנה דוגמה על הנתונים שלכם.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20DashX" rel="noopener">לתיאום שיחת אפיון</a>
+        <a class="btn btn-ghost" href="mailto:ravidk50@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20DashX">לשלוח מייל</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>DashX, דשבורדים ניהוליים מהדוחות הקיימים</span>
+    <span class="contact"><a href="mailto:ravidk50@gmail.com">ravidk50@gmail.com</a> <a class="num" href="https://wa.me/972507117346">050-711-7346</a></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20DashX" rel="noopener" aria-label="לשיחה בוואטסאפ">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // header depth on scroll
+  const top=document.querySelector('.top');
+  const onScroll=()=>top.toggleAttribute('data-scrolled',scrollY>8);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // one-shot reveals
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.setAttribute('data-visible','');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+  // KPI count-up, timed with the dashboard entrance
+  const fmt=(el,v)=>{const d=+el.dataset.dec;el.textContent=(el.dataset.prefix||'')+v.toFixed(d)+(el.dataset.suffix||'')};
+  if(!reduce)document.querySelectorAll('[data-count]').forEach(el=>{
+    const to=+el.dataset.count;fmt(el,0);
+    setTimeout(()=>{const t0=performance.now(),dur=1100;
+      const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);fmt(el,to*e);if(k<1)requestAnimationFrame(step)};
+      requestAnimationFrame(step)},1050);
+  });
+  // gentle 3D tilt of the mock, fine pointers only
+  const mock=document.querySelector('.mock');
+  if(mock&&!reduce&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+    let tx=0,ty=0,x=0,y=0,raf=0;
+    const tick=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;mock.style.setProperty('--rx',y.toFixed(2)+'deg');mock.style.setProperty('--ry',x.toFixed(2)+'deg');raf=(Math.abs(tx-x)+Math.abs(ty-y)>.01)?requestAnimationFrame(tick):0};
+    const hero=document.querySelector('.hero');
+    hero.addEventListener('pointermove',e=>{const r=mock.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*6;ty=-((e.clientY-r.top)/r.height-.5)*5;if(!raf)raf=requestAnimationFrame(tick)});
+    hero.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick)});
+  }
+})();
+</script>
+</body>
+</html>
