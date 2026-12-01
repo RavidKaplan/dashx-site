@@ -9,24 +9,26 @@
 <meta name="theme-color" content="#0E6B57">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Plex Hebrew";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:"Plex Hebrew";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Plex Hebrew";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:"Plex Hebrew";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-:root{--paper:#F5F7F6;--sheet:#fff;--ink:#16262B;--muted:#55666B;--ledger:#0E6B57;--line:#D7DFDC;--marker:#F5C542}
+@font-face{font-family:"Heebo";font-weight:400;font-display:swap;src:url(fonts/heebo-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:400;font-display:swap;src:url(fonts/heebo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:500;font-display:swap;src:url(fonts/heebo-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:500;font-display:swap;src:url(fonts/heebo-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:700;font-display:swap;src:url(fonts/heebo-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:700;font-display:swap;src:url(fonts/heebo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:800;font-display:swap;src:url(fonts/heebo-hebrew-800-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:800;font-display:swap;src:url(fonts/heebo-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--paper:#F3F8F5;--sheet:#fff;--ink:#123029;--muted:#4F655E;--ledger:#087F5B;--line:#D3E3DB;--marker:#2BC48A}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.75 "Plex Hebrew",system-ui,"Segoe UI",Arial,sans-serif}
-a{color:#0A4F41}
-:focus-visible{outline:3px solid var(--marker);outline-offset:3px;border-radius:4px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.75 "Heebo",system-ui,"Segoe UI",Arial,sans-serif}
+a{color:#05573E}
+:focus-visible{outline:3px solid var(--ledger);outline-offset:3px;border-radius:4px}
 .top{border-bottom:1px solid var(--line);background:var(--sheet)}
 .top div,main,footer div{max-width:760px;margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2rem)}
 .top div{display:flex;justify-content:space-between;align-items:center;min-height:60px}
-.brand{display:flex;gap:.5rem;align-items:center;font:700 1.3rem/1 "Frank Ruhl Libre",Georgia,serif;color:var(--ink);text-decoration:none}
+.brand{display:flex;gap:.5rem;align-items:center;font:700 1.3rem/1 "Heebo",system-ui,sans-serif;color:var(--ink);text-decoration:none}
 .brand svg{width:28px;height:28px}
 main{padding-block:clamp(2rem,6vw,4rem)}
-h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;line-height:1.15;text-wrap:balance}
+h1,h2{font-family:"Heebo",system-ui,sans-serif;font-weight:800;line-height:1.15;text-wrap:balance}
 h1{font-size:clamp(2rem,5vw,2.8rem);margin:0 0 .5rem}
 h2{font-size:1.45rem;margin:2.2rem 0 .6rem}
 .meta{color:var(--muted);margin:0 0 2rem}
@@ -40,7 +42,7 @@ footer div{display:flex;gap:1.2rem;flex-wrap:wrap}
 </head>
 <body>
 <header class="top"><div>
-  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0E6B57"/><rect x="7" y="17" width="4" height="8" rx="1" fill="#fff"/><rect x="14" y="11" width="4" height="14" rx="1" fill="#fff"/><rect x="21" y="7" width="4" height="18" rx="1" fill="#F5C542"/></svg>DashX</a>
+  <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#087F5B" fill-rule="evenodd" d="M10 6h20a26 26 0 0 1 0 52H10zM21 18v28h9a14 14 0 0 0 0-28z"/><path fill="#2BC48A" d="M30 6a26 26 0 0 1 26 26H44a14 14 0 0 0-14-14z"/></svg>DashX</a>
   <a href="./">חזרה לדף הבית</a>
 </div></header>
 <main>

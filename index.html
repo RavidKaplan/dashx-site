@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className="js"</script>
-<title>דשבורד ניהולי מהדוחות הקיימים שלכם | DashX</title>
-<meta name="description" content="DashX הופכת את הדוחות שאתם כבר מייצאים לדשבורדים ניהוליים: רווח והפסד, תקציב מול ביצוע ותחזית לכל יחידה. מותאם למבנה הארגון שלכם, בלי להחליף מערכות.">
+<title>דשבורד ניהולי עם AI מהדוחות הקיימים | DashX</title>
+<meta name="description" content="DashX הופכת את הדוחות שאתם כבר מייצאים לדשבורדים ניהוליים עם סוכן AI צמוד: רווח והפסד, תקציב מול ביצוע ותחזית לכל יחידה. שואלים בעברית ומקבלים תשובה מהנתונים.">
 <link rel="canonical" href="https://ravidkaplan.github.io/dashx-site/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0E6B57">
+<meta name="theme-color" content="#087F5B">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/heebo-hebrew-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="DashX">
-<meta property="og:title" content="דשבורד ניהולי מהדוחות הקיימים שלכם | DashX">
+<meta property="og:title" content="דשבורד ניהולי עם AI מהדוחות הקיימים | DashX">
 <meta property="og:description" content="מייצאים את הדוח מהמערכת הקיימת, ואנחנו הופכים אותו לדשבורד רווח והפסד מתעדכן להנהלה, לאגפים ולכל מנהל יחידה.">
 <meta property="og:url" content="https://ravidkaplan.github.io/dashx-site/">
 <meta property="og:image" content="https://ravidkaplan.github.io/dashx-site/og.png">
@@ -24,8 +26,6 @@
 <meta property="og:image:alt" content="דוח ייצוא גולמי הופך לדשבורד רווח והפסד של DashX">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preload" href="fonts/frank-ruhl-libre-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -55,8 +55,8 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Windows Server",
       "inLanguage": "he-IL",
-      "description": "מערכת דשבורדים ניהוליים שהופכת דוחות ייצוא קיימים (Excel או CSV) לדשבורדים של רווח והפסד, תקציב מול ביצוע ותחזית, עם הרשאות לפי מבנה הארגון.",
-      "featureList": "רווח והפסד לפי יחידה עסקית, תקציב מול ביצוע, תחזית לסוף שנה, השוואת תקופות, הרשאות לפי היררכיה ארגונית, ייצוא ל-PDF ושיתוף, התקנה בענן או בשרתי הארגון",
+      "description": "מערכת דשבורדים ניהוליים עם סוכן AI, שהופכת דוחות ייצוא קיימים (Excel או CSV) לדשבורדים של רווח והפסד, תקציב מול ביצוע ותחזית, עם הרשאות לפי מבנה הארגון.",
+      "featureList": "סוכן AI לשאלות על הנתונים בעברית, דשבורדים לפי בקשה, רווח והפסד לפי יחידה עסקית, תקציב מול ביצוע, תחזית לסוף שנה, השוואת תקופות, הרשאות לפי היררכיה ארגונית, ייצוא ל-PDF ושיתוף, התקנה בענן או בשרתי הארגון",
       "provider": {"@id": "https://ravidkaplan.github.io/dashx-site/#org"}
     }
   ]
@@ -64,34 +64,37 @@
 </script>
 
 <style>
-@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:"Frank Ruhl Libre";font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Plex Hebrew";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:"Plex Hebrew";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Plex Hebrew";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:"Plex Hebrew";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-hebrew-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:400;font-display:swap;src:url(fonts/heebo-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:400;font-display:swap;src:url(fonts/heebo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:500;font-display:swap;src:url(fonts/heebo-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:500;font-display:swap;src:url(fonts/heebo-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:700;font-display:swap;src:url(fonts/heebo-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:700;font-display:swap;src:url(fonts/heebo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Heebo";font-weight:800;font-display:swap;src:url(fonts/heebo-hebrew-800-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-weight:800;font-display:swap;src:url(fonts/heebo-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
 
 :root{
-  --paper:#F5F7F6; --sheet:#FFFFFF; --ink:#16262B; --muted:#55666B;
-  --ledger:#0E6B57; --ledger-deep:#0A4F41; --mint:#E3F0EC;
-  --marker:#F5C542; --line:#D7DFDC; --loss:#B4452F;
-  --serif:"Frank Ruhl Libre",Georgia,serif;
-  --sans:"Plex Hebrew",system-ui,"Segoe UI",Arial,sans-serif;
+  --paper:#F3F8F5; --sheet:#FFFFFF; --ink:#123029; --muted:#4F655E;
+  --ledger:#087F5B; --ledger-deep:#05573E; --mint:#E1F4EB;
+  --marker:#2BC48A; --line:#D3E3DB; --loss:#B4452F;
+  --serif:"Heebo",system-ui,"Segoe UI",Arial,sans-serif;
+  --sans:"Heebo",system-ui,"Segoe UI",Arial,sans-serif;
   --wrap:1120px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(14,107,87,.15)}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(8,127,91,.15)}
 body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 a{color:var(--ledger-deep)}
-:focus-visible{outline:3px solid var(--marker);outline-offset:3px;border-radius:4px}
+.js :focus-visible,:focus-visible{outline:3px solid var(--ledger);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2rem)}
 .skip{position:fixed;top:.5rem;inset-inline-start:1rem;z-index:10;background:var(--sheet);padding:.5rem 1rem;border-radius:6px;transform:translateY(-200%)}
 .skip:focus{transform:none}
 
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.005em}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.12;margin:0;letter-spacing:-.015em}
+h3{font-weight:700}
 h1{font-size:clamp(2.3rem,5.6vw,4.1rem);line-height:1.05;text-wrap:balance}
 h2{text-wrap:balance}
 h2{font-size:clamp(1.75rem,3.4vw,2.5rem);margin-bottom:.9rem}
@@ -136,8 +139,8 @@ p{margin:0 0 1rem;max-width:62ch}
 .src .x{background:#1D6F42}.src .c{background:#55666B}.src .e{background:#2B5B84}
 .pipe{display:flex;flex-direction:column;align-items:center;gap:.3rem;margin-bottom:.6rem}
 .pipe::before{content:"";width:2px;height:16px;background:repeating-linear-gradient(var(--ledger) 0 4px,transparent 4px 7px)}
-.adapter{display:flex;align-items:center;gap:.45rem;background:var(--ink);color:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:600}
-.adapter b{color:var(--marker);font-weight:600}
+.adapter{display:flex;align-items:center;gap:.45rem;background:var(--ledger-deep);color:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:600}
+.adapter b{color:#7FE3BC;font-weight:700}
 .app{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 22px 50px -28px rgba(22,38,43,.55)}
 .app-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .8rem;border-bottom:1px solid var(--line);background:#F0F4F2;font-size:.78rem;color:var(--muted)}
 .app-bar .who-am{display:flex;align-items:center;gap:.4rem;color:var(--ink);font-weight:600}
@@ -172,7 +175,7 @@ p{margin:0 0 1rem;max-width:62ch}
 .top5 .track{height:7px;border-radius:4px;background:#EDF2F0;overflow:hidden}
 .top5 .fill{display:block;height:100%;border-radius:4px;background:var(--ledger)}
 .top5 li.over .fill{background:var(--loss)}
-.flag{margin-top:.6rem;display:flex;align-items:center;gap:.45rem;font-size:.74rem;background:#FDF5DC;border:1px solid #F1DE9C;border-radius:6px;padding:.35rem .55rem}
+.flag{margin-top:.6rem;display:flex;align-items:center;gap:.45rem;font-size:.74rem;background:#FBECE8;border:1px solid #F1C9BF;border-radius:6px;padding:.35rem .55rem}
 .flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--loss);flex:none}
 @media (max-width:560px){
   .app-body{grid-template-columns:1fr}.side{display:none}
@@ -202,8 +205,8 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 .compare h3{font-size:1.2rem;margin-bottom:.9rem}
 .compare ul{margin:0;padding:0;list-style:none}
 .compare li{padding:.6rem 0;border-top:1px solid var(--line)}
-.compare .old{background:#FBFAF4}
-.compare .old h3{background:linear-gradient(transparent 55%,rgba(245,197,66,.6) 55%);display:inline}
+.compare .old{background:#FAFBFA}
+.compare .old h3{display:inline}
 .compare .new{background:var(--mint)}
 .compare .old h3+ul,.compare .new h3+ul{margin-top:.9rem}
 @media (max-width:760px){.compare{grid-template-columns:1fr}}
@@ -253,16 +256,16 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 .faq details p{color:var(--muted)}
 
 /* closing */
-.closing{background:var(--ink);color:#fff}
+.closing{background:linear-gradient(135deg,#05573E,#087F5B 55%,#0B9A6E);color:#fff}
 .closing h2{color:#fff}
-.closing p{color:#C9D6D3}
-.closing .btn-main{background:var(--marker);border-color:var(--marker);color:var(--ink)}
-.closing .btn-main:hover{background:#FFD565;border-color:#FFD565}
+.closing p{color:#D7F0E4}
+.closing .btn-main{background:#fff;border-color:#fff;color:var(--ledger-deep)}
+.closing .btn-main:hover{background:#E1F4EB;border-color:#E1F4EB}
 .closing .btn-ghost{color:#fff;border-color:#fff}
 .closing .btn-ghost:hover{background:rgba(255,255,255,.1)}
-footer{background:var(--ink);color:#9FB2AE;font-size:.9rem;padding:1.5rem 0 2rem;border-top:1px solid #2B3D42}
+footer{background:#0B2A22;color:#A9C4BA;font-size:.9rem;padding:1.5rem 0 2rem;border-top:1px solid #2B3D42}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-footer a{color:#C9D6D3}
+footer a{color:#D7F0E4}
 .contact{display:flex;gap:1.2rem;flex-wrap:wrap}
 
 /* floating whatsapp on mobile */
@@ -291,7 +294,7 @@ footer a{color:#C9D6D3}
 /* hero backdrop: ledger grid fading out from the mock, plus a soft glow */
 .hero{position:relative;isolation:isolate;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 55% 65% at 28% 50%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse 55% 65% at 28% 50%,#000 15%,transparent 72%);opacity:.6}
-.hero::after{content:"";position:absolute;z-index:-1;width:560px;height:560px;left:4%;top:12%;border-radius:50%;background:radial-gradient(circle,rgba(14,107,87,.16),transparent 65%);filter:blur(10px)}
+.hero::after{content:"";position:absolute;z-index:-1;width:560px;height:560px;left:4%;top:12%;border-radius:50%;background:radial-gradient(circle,rgba(8,127,91,.16),transparent 65%);filter:blur(10px)}
 @media (max-width:900px){.hero::before{-webkit-mask-image:radial-gradient(ellipse 90% 45% at 50% 75%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 90% 45% at 50% 75%,#000 10%,transparent 70%)}.hero::after{left:-20%;top:45%}}
 
 /* pointer tilt on the mock (set from JS, fine pointers only) */
@@ -316,14 +319,14 @@ footer a{color:#C9D6D3}
 
 /* closing chart */
 .closing{position:relative;overflow:hidden;isolation:isolate}
-.closing-chart{position:absolute;inset:auto 0 0 0;width:100%;height:70%;z-index:-1;fill:none;stroke:var(--marker);stroke-width:3;opacity:.22;vector-effect:non-scaling-stroke}
+.closing-chart{position:absolute;inset:auto 0 0 0;width:100%;height:70%;z-index:-1;fill:none;stroke:#fff;stroke-width:3;opacity:.18;vector-effect:non-scaling-stroke}
 .closing-chart path{stroke-dasharray:1600;stroke-dashoffset:0}
 
 /* buttons: press feedback everywhere, lift only on real hover */
 .btn{transition:background-color .15s ease,color .15s ease,transform .16s var(--ease-out),box-shadow .2s ease}
 .btn:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){
-  .btn-main:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(14,107,87,.8)}
+  .btn-main:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(8,127,91,.8)}
   .who li{transition:background-color .2s ease,color .2s ease}
   .who li:hover{background:var(--ink);color:#fff}
   .node{transition:transform .2s var(--ease-out),border-color .2s ease}
@@ -347,7 +350,7 @@ footer a{color:#C9D6D3}
 @keyframes draw{from{stroke-dashoffset:var(--len,420)}}
 @keyframes pulse-down{0%{opacity:0;transform:translateY(-4px)}4%{opacity:1}12%{opacity:1;transform:translateY(18px)}15%,100%{opacity:0;transform:translateY(18px)}}
 @keyframes ring{0%,12%{opacity:0;transform:scale(.96)}16%{opacity:.9}26%,100%{opacity:0;transform:scale(1.12)}}
-@keyframes ring-once{0%{box-shadow:inset 0 0 0 1px var(--ledger),0 0 0 0 rgba(14,107,87,.45)}100%{box-shadow:inset 0 0 0 1px var(--ledger),0 0 0 12px rgba(14,107,87,0)}}
+@keyframes ring-once{0%{box-shadow:inset 0 0 0 1px var(--ledger),0 0 0 0 rgba(8,127,91,.45)}100%{box-shadow:inset 0 0 0 1px var(--ledger),0 0 0 12px rgba(8,127,91,0)}}
 
 @media (prefers-reduced-motion:no-preference){
   /* hero: one orchestrated entrance. Lead = headline, support = copy and CTAs,
@@ -356,6 +359,7 @@ footer a{color:#C9D6D3}
   .js .hero .lead{animation:rise .7s .14s var(--ease-out) both}
   .js .hero .actions{animation:rise .6s .24s var(--ease-out) both}
   .js .hero-note{animation:fade .6s .34s ease-out both}
+  .js .hero-ai{animation:rise .6s .3s var(--ease-out) both}
   .js .src{animation:land .55s var(--ease-out) both}
   .js .src:nth-child(1){animation-delay:.35s}.js .src:nth-child(2){animation-delay:.43s}.js .src:nth-child(3){animation-delay:.49s}.js .src:nth-child(4){animation-delay:.53s}
   .js .pipe{animation:fade .4s .7s ease-out both}
@@ -404,6 +408,145 @@ footer a{color:#C9D6D3}
 @media (prefers-reduced-motion:reduce){
   .js [data-reveal]>*{transition:opacity .4s ease}
 }
+
+/* ===== product screenshots (demo data) ===== */
+:root{--ledger-soft:#A9DCC5}
+.demo-note{font-size:.9rem;color:var(--muted);margin-top:-.4rem}
+.show{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-bottom:clamp(2.5rem,6vw,4.5rem)}
+.show.flip .shot{order:2}
+.show-text h3{font-size:1.55rem;margin-bottom:.6rem}
+.show-text p{color:var(--muted)}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{position:relative;padding:.35rem 1.6rem .35rem 0;font-weight:600}
+.ticks li::before{content:"";position:absolute;right:0;top:.85rem;width:.9rem;height:.5rem;border-inline-start:2.5px solid var(--ledger);border-bottom:2.5px solid var(--ledger);transform:rotate(-45deg) scaleX(-1)}
+.shot{margin:0;background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(22,38,43,.55),0 2px 0 var(--line);min-width:0}
+.shot-bar{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem .9rem;background:#F0F4F2;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.shot-bar span:first-child{font-weight:600;color:var(--ink)}
+.shot-body{padding:.9rem 1rem 1rem}
+.shot-title{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.7rem}
+.shot-title b{font-family:var(--serif);font-size:1.08rem}
+.pl{width:100%;border-collapse:collapse;font-size:.86rem}
+.pl th{font-weight:600;color:var(--muted);font-size:.76rem;text-align:start;padding:.35rem .4rem;border-bottom:1px solid var(--line)}
+.pl td{padding:.5rem .4rem;border-bottom:1px solid #EDF1EF;white-space:nowrap}
+.pl td.num{text-align:end}
+.pl th:not(:first-child){text-align:end}
+.pl td:last-child,.pl th:last-child{text-align:center}
+.pl tfoot td{font-weight:600;border-bottom:0;border-top:2px solid var(--ink)}
+.pl .neg{color:var(--loss)}
+.pill{display:inline-block;min-width:3.4rem;text-align:center;border-radius:999px;padding:.12rem .5rem;font-size:.76rem;font-weight:600;direction:ltr}
+.pill.up{background:var(--mint);color:var(--ledger-deep)}
+.pill.down{background:#F8E3DE;color:#8E3221}
+.qchart{width:100%;height:auto}
+.qchart text{font-size:10px;fill:var(--muted)}
+.hatch-i{background:repeating-linear-gradient(45deg,var(--ledger) 0 2px,transparent 2px 5px)!important;border:1px solid var(--ledger)}
+.shot .legend i{width:10px;height:10px;border-radius:2px}
+.qkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}
+.qkpis div{background:#F7FAF9;border-radius:8px;padding:.45rem .6rem}
+.qkpis small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.qkpis b{font-size:1.1rem}
+.donut-wrap{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:center}
+.donut{width:150px;height:150px}
+.d-big{font:700 15px var(--sans);fill:var(--ink)}
+.d-small{font-size:7.5px;fill:var(--muted)}
+.dlegend{list-style:none;margin:0;padding:0;font-size:.84rem}
+.dlegend li{display:grid;grid-template-columns:12px 1fr auto;gap:.5rem;align-items:center;padding:.18rem 0;border-bottom:1px solid #EDF1EF}
+.dlegend i{width:10px;height:10px;border-radius:2px}
+.heat-title{display:flex;justify-content:space-between;margin:.9rem 0 .35rem;font-size:.78rem;color:var(--muted);font-weight:600}
+.miss-key{display:flex;align-items:center;gap:.35rem;font-weight:400}
+.miss-key i{width:12px;height:12px;border-radius:2px;background:repeating-linear-gradient(45deg,#E7ECEA 0 3px,#fff 3px 6px);border:1px dashed #9AA8AC}
+.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.cell{height:26px;border-radius:4px;font-size:.6rem;display:grid;place-items:center;color:var(--muted)}
+.cell.h1{background:#E1F4EB}.cell.h2{background:#C6E0D7}.cell.h3{background:#8FBFB0}.cell.h4{background:#4F9A85}.cell.h5{background:var(--ledger)}
+.cell.miss{background:repeating-linear-gradient(45deg,#E7ECEA 0 3px,#fff 3px 6px);border:1px dashed #9AA8AC}
+.heat-m{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:.6rem;color:var(--muted);text-align:center;margin-top:.2rem}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem;border-top:1px solid var(--line)}
+.extras div{padding:1.2rem 0}
+.extras h3{font-family:var(--sans);font-weight:600;font-size:1.05rem}
+.extras p{color:var(--muted);font-size:1rem;margin:0}
+@media (max-width:900px){.show{grid-template-columns:1fr}.show.flip .shot{order:0}.extras{grid-template-columns:1fr}}
+@media (max-width:520px){.c-exp{display:none}.pl{font-size:.8rem}.donut-wrap{grid-template-columns:110px 1fr}.donut{width:110px;height:110px}.qkpis b{font-size:.95rem}.heat-m span:nth-child(even){visibility:hidden}}
+@media (prefers-reduced-motion:no-preference){
+  .js .show .shot{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+  .js .show .show-text{opacity:0;transform:translateY(14px);transition:opacity .7s .12s var(--ease-out),transform .7s .12s var(--ease-out)}
+  .js .show[data-visible] .shot,.js .show[data-visible] .show-text{opacity:1;transform:none}
+  .js .pl tbody tr{opacity:0;transition:opacity .4s ease}
+  .js .show[data-visible] .pl tbody tr{opacity:1}
+  .js .show[data-visible] .pl tbody tr:nth-child(2){transition-delay:.35s}.js .show[data-visible] .pl tbody tr:nth-child(3){transition-delay:.41s}.js .show[data-visible] .pl tbody tr:nth-child(4){transition-delay:.46s}.js .show[data-visible] .pl tbody tr:nth-child(5){transition-delay:.5s}
+  .js .show[data-visible] .pl tbody tr:nth-child(1){transition-delay:.28s}
+  .js .gbar{transform-origin:bottom;transform-box:fill-box;transform:scaleY(0);transition:transform .7s var(--ease-out)}
+  .js .show[data-visible] .gbar{transform:none;transition-delay:calc(.35s + var(--d))}
+  .js .seg{stroke-dasharray:0 252}
+  .js .show[data-visible] .seg{stroke-dasharray:var(--da);transition:stroke-dasharray .9s var(--ease-in-out);transition-delay:calc(.4s + var(--d))}
+  .js .cell{opacity:0;transform:scale(.9);transition:opacity .35s ease,transform .35s var(--ease-out)}
+  .js .show[data-visible] .cell{opacity:1;transform:none;transition-delay:.9s}
+}
+
+/* ===== AI agent ===== */
+.spark{display:inline-grid;place-items:center;min-width:1.7rem;height:1.25rem;padding:0 .3rem;border-radius:6px;background:linear-gradient(135deg,#087F5B,#2BC48A);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.02em}
+.ask{margin-top:.6rem;border:1px solid var(--line);border-radius:10px;padding:.5rem .6rem;background:#fff;font-size:.75rem;box-shadow:0 10px 24px -16px rgba(8,127,91,.6)}
+.ask-q{justify-self:start;background:var(--mint);color:var(--ledger-deep);border-radius:10px 10px 10px 2px;padding:.3rem .55rem;display:inline-block;font-weight:500;margin-bottom:.35rem}
+.ask-a{display:flex;gap:.4rem;align-items:flex-start;line-height:1.45}
+.ai{padding:clamp(3.5rem,7vw,6rem) 0;background:radial-gradient(ellipse 60% 70% at 15% 40%,rgba(43,196,138,.16),transparent 70%),var(--paper)}
+.ai-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.ai-badge{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem .3rem .35rem;font-weight:700;font-size:.92rem;margin-bottom:1rem}
+.ai h2{font-size:clamp(2rem,4vw,3rem)}
+.ai-points{list-style:none;margin:1.2rem 0 0;padding:0}
+.ai-points li{padding:.75rem 0;border-top:1px solid var(--line);color:var(--muted)}
+.ai-points b{color:var(--ink);display:block}
+.hero-ai{display:flex;gap:.6rem;align-items:flex-start;margin:1.3rem 0 0;padding:.75rem .9rem;background:#fff;border:1px solid var(--line);border-radius:12px;max-width:34rem;font-weight:500;box-shadow:0 12px 28px -22px rgba(8,127,91,.7)}
+.hero-ai .spark{margin-top:.2rem;flex:none}
+.hero-ai a{font-weight:700;white-space:nowrap}
+.ai-note{margin-top:1rem;padding:.8rem 1rem;border-inline-start:3px solid var(--ledger);background:#fff;border-radius:0 8px 8px 0;font-size:.98rem;color:var(--ink)}
+.ai-note a{font-weight:700}
+.chat{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 34px 70px -40px rgba(8,80,58,.6);overflow:hidden;min-width:0}
+.chat-head{display:flex;align-items:center;gap:.55rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.chat-head b{font-size:.98rem}
+.chat-scope{margin-inline-start:auto;font-size:.75rem;color:var(--muted);background:var(--mint);border-radius:999px;padding:.15rem .6rem}
+.chat-body{padding:1rem;display:flex;flex-direction:column;gap:.7rem;background:linear-gradient(#FBFDFC,#F6FAF8);min-height:360px}
+.msg{max-width:88%;font-size:.88rem;line-height:1.6;border-radius:14px;padding:.6rem .8rem}
+.msg.me{align-self:flex-start;background:var(--ledger);color:#fff;border-end-start-radius:4px}
+.msg.bot{align-self:flex-end;background:#fff;border:1px solid var(--line);border-end-end-radius:4px}
+.msg.bot b{color:var(--ledger-deep)}
+.src{display:flex;justify-content:space-between;gap:.5rem;margin-top:.5rem;padding-top:.45rem;border-top:1px dashed var(--line);font-size:.72rem;color:var(--muted)}
+.src span:first-child{text-decoration:underline;text-underline-offset:3px}
+.typing{display:none;gap:4px;padding:.2rem 0}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ledger);opacity:.4}
+.mini{margin-top:.5rem;border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;background:#FBFDFC}
+.mini-h{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:.4rem;font-size:.78rem}
+.msg.bot.m4{width:min(100%,24rem)}
+.save{background:var(--ledger);color:#fff;border-radius:6px;padding:.12rem .5rem;font-size:.7rem;font-weight:700}
+.mini-bars{list-style:none;margin:0;padding:0;font-size:.74rem}
+.mini-bars li{display:grid;grid-template-columns:3.2rem 1fr 2.6rem;gap:.45rem;align-items:center;padding:.15rem 0}
+.mini-bars .t{height:8px;border-radius:4px;background:#E6EFEA;overflow:hidden}
+.mini-bars .f{display:block;height:100%;border-radius:4px;background:var(--ledger)}
+.mini-bars li.over .f{background:var(--loss)}
+.mini-bars b{text-align:end;color:var(--ink)!important}
+.chat-input{display:flex;justify-content:space-between;align-items:center;margin:0 1rem;padding:.55rem .55rem .55rem .9rem;border:1.5px solid var(--line);border-radius:12px;color:var(--muted);font-size:.86rem;background:#fff;transform:translateY(-.2rem)}
+.send{width:32px;height:32px;border-radius:9px;background:var(--ledger);color:#fff;display:grid;place-items:center}
+.send svg{width:18px;height:18px}
+.chips-q{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem 1rem}
+.chips-q span{font-size:.74rem;border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;color:var(--ledger-deep);background:#fff}
+@media (max-width:900px){.ai-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.chat-scope{display:none}.msg{max-width:94%;font-size:.84rem}.chat-body{min-height:0}}
+@media (prefers-reduced-motion:no-preference){
+  .js .ask{animation:rise .6s 2.4s var(--ease-out) both}
+  .js .chat .msg{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
+  .js .chat[data-visible] .msg{opacity:1;transform:none}
+  .js .chat[data-visible] .m1{transition-delay:.2s}
+  .js .chat[data-visible] .m2{transition-delay:.7s}
+  .js .chat[data-visible] .m3{transition-delay:3.1s}
+  .js .chat[data-visible] .m4{transition-delay:3.6s}
+  .js .chat .typing{display:flex;max-height:24px;overflow:hidden;transition:max-height .2s ease,opacity .2s ease,padding .2s ease}
+  .js .chat .txt{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--ease-out),opacity .5s ease}
+  .js .chat[data-visible] .typing{max-height:0;opacity:0;padding:0}
+  .js .chat[data-visible] .txt{max-height:420px;opacity:1}
+  .js .chat[data-visible] .m2 .typing,.js .chat[data-visible] .m2 .txt{transition-delay:2s}
+  .js .chat[data-visible] .m4 .typing,.js .chat[data-visible] .m4 .txt{transition-delay:4.9s}
+  .js .chat .typing i{animation:dot 1s infinite}
+  .js .chat .typing i:nth-child(2){animation-delay:.15s}.js .chat .typing i:nth-child(3){animation-delay:.3s}
+  .js .chat[data-visible] .mini-bars .f{transform-origin:right;animation:grow-x .8s 5.2s var(--ease-out) both}
+  @keyframes dot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+}
 </style>
 </head>
 <body>
@@ -413,12 +556,12 @@ footer a{color:#C9D6D3}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="DashX, דף הבית">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0E6B57"/><rect x="7" y="17" width="4" height="8" rx="1" fill="#fff"/><rect x="14" y="11" width="4" height="14" rx="1" fill="#fff"/><rect x="21" y="7" width="4" height="18" rx="1" fill="#F5C542"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#087F5B" fill-rule="evenodd" d="M10 6h20a26 26 0 0 1 0 52H10zM21 18v28h9a14 14 0 0 0 0-28z"/><path fill="#2BC48A" d="M30 6a26 26 0 0 1 26 26H44a14 14 0 0 0-14-14z"/></svg>
       DashX
     </a>
     <nav class="nav" aria-label="ניווט ראשי">
+      <a href="#ai">סוכן AI</a>
       <a href="#how">איך זה עובד</a>
-      <a href="#flex">גמישות</a>
       <a href="#hierarchy">הרשאות</a>
       <a href="#features">מה רואים בדשבורד</a>
       <a href="#faq">שאלות נפוצות</a>
@@ -432,7 +575,7 @@ footer a{color:#C9D6D3}
     <div class="wrap">
       <div>
         <h1 id="h1">דשבורד ניהולי מהדוחות שכבר יש לכם</h1>
-        <p class="lead">הדוחות כבר אצלכם. אנחנו הופכים אותם לדשבורדים ניהוליים שמתעדכנים לבד, בנויים לפי המבנה, המדדים והשפה של הארגון שלכם. ההנהלה רואה את כל התמונה, וכל מנהל רואה את היחידה שלו. בלי להחליף מערכת ובלי לשנות אף תהליך.</p>
+        <p class="lead">הדוחות כבר אצלכם. אנחנו הופכים אותם לדשבורדים ניהוליים שמתעדכנים לבד, עם סוכן AI צמוד שעונה על כל שאלה על הנתונים, בעברית. ההנהלה רואה את כל התמונה, וכל מנהל רואה את היחידה שלו. בלי להחליף מערכת ובלי לשנות אף תהליך.</p>
         <div class="actions">
           <a class="btn btn-main" href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20DashX" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
@@ -443,6 +586,7 @@ footer a{color:#C9D6D3}
             לשלוח מייל
           </a>
         </div>
+        <p class="hero-ai"><span class="spark">AI</span><span>שאלו את הסוכן כל שאלה על הנתונים, וקבלו תשובה או דשבורד חדש תוך שניות. <a href="#ai">איך זה עובד</a></span></p>
         <p class="hero-note">עובדים עם כל מערכת שמייצאת Excel או CSV: הנהלת חשבונות, ERP, תמחיר, שכר ותקציב.</p>
       </div>
 
@@ -486,12 +630,12 @@ footer a{color:#C9D6D3}
                   <h4>רווח חודשי: ביצוע מול תקציב</h4>
                   <svg viewBox="0 0 260 96" role="img" aria-label="גרף קווים: הרווח בפועל מול התקציב, ינואר עד דצמבר">
                     <g stroke="#E6ECEA"><line x1="0" y1="20.5" x2="260" y2="20.5"/><line x1="0" y1="50.5" x2="260" y2="50.5"/><line x1="0" y1="80.5" x2="260" y2="80.5"/></g>
-                    <polyline points="5,62 28,58 51,55 74,52 97,50 120,47 143,45 166,43 189,41 212,39 235,37 255,35" fill="none" stroke="#B9C6C2" stroke-width="2" stroke-dasharray="4 4"/>
-                    <polyline class="trend-line" points="5,66 28,60 51,63 74,49 97,52 120,41 143,46 166,38 189,44 212,31" fill="none" stroke="#0E6B57" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-                    <polyline points="212,31 235,30 255,27" fill="none" stroke="#0E6B57" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
-                    <circle cx="212" cy="31" r="3.5" fill="#0E6B57"/>
+                    <polyline points="5,62 28,58 51,55 74,52 97,50 120,47 143,45 166,43 189,41 212,39 235,37 255,35" fill="none" stroke="#A9DCC5" stroke-width="2" stroke-dasharray="4 4"/>
+                    <polyline class="trend-line" points="5,66 28,60 51,63 74,49 97,52 120,41 143,46 166,38 189,44 212,31" fill="none" stroke="#087F5B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+                    <polyline points="212,31 235,30 255,27" fill="none" stroke="#087F5B" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+                    <circle cx="212" cy="31" r="3.5" fill="#087F5B"/>
                   </svg>
-                  <div class="legend" aria-hidden="true"><span><i style="background:#0E6B57"></i>ביצוע</span><span><i style="background:#B9C6C2"></i>תקציב</span><span><i style="background:repeating-linear-gradient(90deg,#0E6B57 0 2px,transparent 2px 4px)"></i>תחזית</span></div>
+                  <div class="legend" aria-hidden="true"><span><i style="background:#087F5B"></i>ביצוע</span><span><i style="background:#A9DCC5"></i>תקציב</span><span><i style="background:repeating-linear-gradient(90deg,#087F5B 0 2px,transparent 2px 4px)"></i>תחזית</span></div>
                 </div>
                 <div class="panel">
                   <h4>ההוצאות הגדולות</h4>
@@ -505,10 +649,51 @@ footer a{color:#C9D6D3}
                 </div>
               </div>
               <div class="flag">שכר באוקטובר: 14% מעל התקציב, שלושה חודשים ברציפות</div>
+              <div class="ask" aria-hidden="true">
+                <div class="ask-q">למה הרווח בחיפה ירד באוקטובר?</div>
+                <div class="ask-a"><span class="spark">AI</span><span>רוב הפער מהשכר: <b class="num">₪212K</b> מול תקציב של <b class="num">₪186K</b>. ההכנסות יציבות.</span></div>
+              </div>
             </div>
           </div>
         </div>
       </figure>
+    </div>
+  </section>
+
+  <section id="ai" class="ai" aria-labelledby="ai-h">
+    <div class="wrap ai-grid">
+      <div class="ai-copy">
+        <p class="ai-badge"><span class="spark">AI</span>שאלה, תשובה, דשבורד. תוך שניות</p>
+        <h2 id="ai-h">סוכן AI ששואלים אותו הכל, ובונה דשבורדים תוך כדי שיחה</h2>
+        <p class="lead">כל שאלה שהדשבורד לא עונה עליה הגיעה עד היום למנהל הכספים, או שלא נשאלה בכלל. ב-DashX לכל מנהל יש סוכן AI שמכיר את הנתונים של היחידה שלו ועונה מיד.</p>
+        <ul class="ai-points">
+          <li><b>תשובות עם מספרים ומקור.</b> כל תשובה נשענת רק על הנתונים שבמערכת, ומתחתיה מופיעה הטבלה שעליה היא מבוססת ומועד הפקת הדוח.</li>
+          <li><b>דשבורדים on the fly.</b> מבקשים במילים, למשל "תראה לי מגמת שכר בכל הסניפים", והדשבורד נבנה מול העיניים, בעיצוב של המערכת. אהבתם? שומרים אותו בלחיצה.</li>
+          <li><b>רואה רק מה שמותר לכם.</b> הסוכן כפוף לאותן הרשאות כמו הדשבורדים. מנהל סניף שואל רק על הסניף שלו.</li>
+          <li><b>אומר כשהוא לא יודע.</b> אם הנתונים לא מסבירים משהו, הסוכן אומר את זה במפורש במקום לנחש.</li>
+        </ul>
+        <p class="ai-note">את סוכן ה-AI מגדירים בשיחה נפרדת, כי הוא משפיע על פרטיות הנתונים ועל התמחור. רוצים לשמוע עוד? <a href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%95%D7%9B%D7%9F%20%D7%94-AI%20%D7%A9%D7%9C%20DashX" rel="noopener">קבעו שיחה על הסוכן</a></p>
+      </div>
+      <div class="chat" data-reveal role="img" aria-label="דוגמה לשיחה עם סוכן ה-AI: שאלה על ירידה ברווח, תשובה עם מספרים, ובקשה לדשבורד שנבנה מיד">
+        <div class="chat-head" aria-hidden="true"><span class="spark">AI</span><b>הסוכן של DashX</b><span class="chat-scope">סניף חיפה, אוקטובר 2026</span></div>
+        <div class="chat-body" aria-hidden="true">
+          <div class="msg me m1">למה הרווח בחיפה ירד באוקטובר?</div>
+          <div class="msg bot m2"><span class="typing"><i></i><i></i><i></i></span><div class="txt">הרווח באוקטובר ירד ב-<b class="num">₪46K</b> לעומת ספטמבר. רוב הפער מגיע מסעיף השכר: <b class="num">₪212K</b> מול תקציב של <b class="num">₪186K</b>, חריגה של <b class="num">14%</b>, וזה החודש השלישי ברציפות. ההכנסות כמעט לא השתנו <span class="num">(-1%)</span>. הסיבה לעלייה בשכר לא מופיעה בנתונים.
+            <div class="src"><span>הנתונים שעליהם התשובה מבוססת</span><span>דוח מ-01.11.2026</span></div></div></div>
+          <div class="msg me m3">תבנה לי דשבורד של שכר מול תקציב בכל הסניפים</div>
+          <div class="msg bot m4"><span class="typing"><i></i><i></i><i></i></span><div class="txt">הנה:
+            <div class="mini">
+              <div class="mini-h"><b>שכר מול תקציב, מתחילת שנה</b><span class="save">שמירה</span></div>
+              <ul class="mini-bars">
+                <li class="over"><span>חיפה</span><span class="t"><span class="f" style="width:96%"></span></span><b class="num">114%</b></li>
+                <li><span>עפולה</span><span class="t"><span class="f" style="width:78%"></span></span><b class="num">97%</b></li>
+                <li><span>כרמיאל</span><span class="t"><span class="f" style="width:72%"></span></span><b class="num">93%</b></li>
+              </ul>
+            </div></div></div>
+        </div>
+        <div class="chat-input" aria-hidden="true"><span>שאלו כל שאלה על הנתונים…</span><span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h13M12 6l-6 6 6 6"/></svg></span></div>
+        <div class="chips-q" aria-hidden="true"><span>איזה סניף הכי רווחי השנה?</span><span>מה חמש ההוצאות שחרגו הכי הרבה?</span></div>
+      </div>
     </div>
   </section>
 
@@ -541,6 +726,7 @@ footer a{color:#C9D6D3}
             <li><span>מנהלי יחידות מקבלים קבצים במייל, כל אחד בגרסה אחרת</span></li>
             <li><span>השוואה לתקציב או לשנה קודמת דורשת עוד גיליון</span></li>
             <li><span>חריגות מתגלות בדיעבד, בישיבה של סוף הרבעון</span></li>
+            <li><span>כל שאלה חדשה מחכה לאנליסט או למנהל הכספים</span></li>
           </ul>
         </div>
         <div class="new">
@@ -550,6 +736,7 @@ footer a{color:#C9D6D3}
             <li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>כל מנהל נכנס ורואה את הנתונים העדכניים של היחידה שלו</li>
             <li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>תקציב מול ביצוע, תחזית ושנה קודמת באותו מסך</li>
             <li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>חריגה מסומנת בחודש שבו היא קורית</li>
+            <li><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>שאלה על הנתונים? שואלים את הסוכן ומקבלים תשובה מיד</li>
           </ul>
         </div>
       </div>
@@ -604,17 +791,75 @@ footer a{color:#C9D6D3}
     <div class="wrap">
       <div class="intro">
         <h2 id="feat-h">מה רואים בדשבורד</h2>
-        <p class="lead">הדשבורדים נבנים סביב השאלות שעולות בישיבת הנהלה, בעברית ומימין לשמאל.</p>
+        <p class="lead">הדשבורדים נבנים סביב השאלות שעולות בישיבת הנהלה: איפה אנחנו מול התקציב, מה השתנה מאשתקד, ולאן הכסף הולך. בעברית, מימין לשמאל, ובנייד כמו במחשב.</p>
+        <p class="demo-note">צילומי המסך מציגים נתוני דמה.</p>
       </div>
-      <div class="features" data-reveal>
-        <div><h3>רווח והפסד לכל יחידה עסקית</h3><p>דשבורד לארגון כולו ודשבורד נפרד לכל יחידה, אגף, סניף או חברת בת.</p></div>
-        <div><h3>תקציב מול ביצוע</h3><p>מתחילת השנה ולכל חודש, עם סימון ברור של כל סעיף שחורג.</p></div>
-        <div><h3>תחזית לסוף השנה</h3><p>ביצוע עד החודש האחרון ותחזית אחריו, לצד התוכנית השנתית.</p></div>
-        <div><h3>השוואת תקופות</h3><p>רבעון מול אותו רבעון אשתקד, או חודש מול החודש שלפניו.</p></div>
-        <div><h3>ניתוחי הוצאות ופילוחים</h3><p>לאן הכסף הולך, לפי סעיף, יחידה, אגף או תקופה. מזהים מגמות ומוקדי עלות במבט אחד.</p></div>
-        <div><h3>נתונים חסרים מסומנים</h3><p>חודש בלי נתונים מוצג כחסר, לא כאפס, כדי שאף החלטה לא תתקבל על מספר שגוי.</p></div>
+
+      <div class="show" data-reveal>
+        <figure class="shot">
+          <div class="shot-bar" aria-hidden="true"><span>כל הארגון</span><span>אוקטובר 2026, מתחילת שנה</span></div>
+          <div class="shot-body">
+            <div class="shot-title"><b>רווח והפסד לפי יחידה</b><span class="chips" aria-hidden="true"><span class="on">מתחילת שנה</span><span>חודש</span></span></div>
+            <table class="pl">
+              <thead><tr><th>יחידה</th><th>הכנסות</th><th class="c-exp">הוצאות</th><th>רווח</th><th>מול תקציב</th></tr></thead>
+              <tbody><tr><td>סניף חיפה</td><td class="num">₪4.86M</td><td class="num c-exp">₪3.95M</td><td class="num ">₪0.91M</td><td><span class="pill up">+6%</span></td></tr><tr><td>סניף עפולה</td><td class="num">₪2.12M</td><td class="num c-exp">₪2.01M</td><td class="num ">₪0.11M</td><td><span class="pill down">-38%</span></td></tr><tr><td>סניף כרמיאל</td><td class="num">₪1.75M</td><td class="num c-exp">₪1.48M</td><td class="num ">₪0.27M</td><td><span class="pill up">+4%</span></td></tr><tr><td>לוגיסטיקה</td><td class="num">₪0.31M</td><td class="num c-exp">₪0.62M</td><td class="num neg">₪-0.31M</td><td><span class="pill down">-12%</span></td></tr><tr><td>מטה</td><td class="num">₪0.00M</td><td class="num c-exp">₪0.84M</td><td class="num neg">₪-0.84M</td><td><span class="pill up">+2%</span></td></tr></tbody>
+              <tfoot><tr><td>סה"כ</td><td class="num">₪9.04M</td><td class="num c-exp">₪8.90M</td><td class="num">₪0.14M</td><td><span class="pill down">-9%</span></td></tr></tfoot>
+            </table>
+          </div>
+        </figure>
+        <div class="show-text">
+          <h3>רווח והפסד לכל יחידה, מול התקציב</h3>
+          <p>טבלה אחת לכל הארגון, ודשבורד נפרד לכל יחידה, אגף, סניף או חברת בת. כל סטייה מהתקציב מסומנת בצבע, ולחיצה על יחידה פותחת את הפירוט שלה.</p>
+          <ul class="ticks"><li>הכנסות, הוצאות ורווח לפי הסיווגים שלכם</li><li>תקציב מול ביצוע, מתחילת השנה ולכל חודש</li></ul>
+        </div>
+      </div>
+
+      <div class="show flip" data-reveal>
+        <figure class="shot">
+          <div class="shot-bar" aria-hidden="true"><span>סניף חיפה</span><span>2026 מול 2025</span></div>
+          <div class="shot-body">
+            <div class="shot-title"><b>רווח לפי רבעון, מול אשתקד</b><span class="chips" aria-hidden="true"><span class="on">רבעון</span><span>חודש</span></span></div>
+            <svg class="qchart" viewBox="0 0 300 142" role="img" aria-label="גרף עמודות: רווח לפי רבעון, 2026 מול 2025, ורבעון רביעי כתחזית">
+              <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--sheet)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ledger)" stroke-width="2.4"/></pattern></defs>
+              <g stroke="var(--line)"><line x1="0" y1="40.5" x2="300" y2="40.5"/><line x1="0" y1="80.5" x2="300" y2="80.5"/><line x1="0" y1="120.5" x2="300" y2="120.5"/></g>
+              <rect class="gbar" style="--d:0.00s" x="20" y="58" width="22" height="62" rx="3" fill="var(--ledger-soft)"/><rect class="gbar" style="--d:0.04s" x="45" y="54" width="22" height="66" rx="3" fill="var(--ledger)" /><text x="43" y="136" text-anchor="middle">Q1</text><rect class="gbar" style="--d:0.07s" x="90" y="50" width="22" height="70" rx="3" fill="var(--ledger-soft)"/><rect class="gbar" style="--d:0.11s" x="115" y="46" width="22" height="74" rx="3" fill="var(--ledger)" /><text x="113" y="136" text-anchor="middle">Q2</text><rect class="gbar" style="--d:0.14s" x="160" y="56" width="22" height="64" rx="3" fill="var(--ledger-soft)"/><rect class="gbar" style="--d:0.18s" x="185" y="49" width="22" height="71" rx="3" fill="var(--ledger)" /><text x="183" y="136" text-anchor="middle">Q3</text><rect class="gbar" style="--d:0.21s" x="230" y="42" width="22" height="78" rx="3" fill="var(--ledger-soft)"/><rect class="gbar" style="--d:0.25s" x="255" y="37" width="22" height="83" rx="3" fill="url(#hatch)" stroke="var(--ledger)" stroke-width="1.5"/><text x="253" y="136" text-anchor="middle">Q4</text>
+            </svg>
+            <div class="legend" aria-hidden="true"><span><i style="background:var(--ledger-soft)"></i>2025</span><span><i style="background:var(--ledger)"></i>2026</span><span><i class="hatch-i"></i>תחזית</span></div>
+            <div class="qkpis"><div><small>רבעון 3 מול אשתקד</small><b class="num">+11%</b></div><div><small>תחזית לסוף שנה</small><b class="num">₪912K</b></div><div><small>מול תוכנית שנתית</small><b class="num">98%</b></div></div>
+          </div>
+        </figure>
+        <div class="show-text">
+          <h3>השוואת תקופות ותחזית לסוף השנה</h3>
+          <p>רבעון מול אותו רבעון אשתקד, או חודש מול החודש שלפניו. מה שעוד לא קרה מוצג כתחזית לצד התוכנית השנתית, כך שרואים כבר באמצע השנה לאן היא הולכת.</p>
+          <ul class="ticks"><li>השוואה מקבילה ועוקבת בלחיצה</li><li>ביצוע עד החודש האחרון, ותחזית אחריו</li></ul>
+        </div>
+      </div>
+
+      <div class="show" data-reveal>
+        <figure class="shot">
+          <div class="shot-bar" aria-hidden="true"><span>אגף קמעונאות</span><span>ינואר עד דצמבר 2026</span></div>
+          <div class="shot-body">
+            <div class="shot-title"><b>פילוח הוצאות</b><span class="chips" aria-hidden="true"><span class="on">לפי סעיף</span><span>לפי יחידה</span></span></div>
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="גרף טבעת: שכר 46%, שכירות 18%, מלאי 15%, שיווק 9%, אחזקה 7%, אחר 5%"><circle class="seg" style="--d:0.00s;--da:114.4 251.3" r="40" cx="60" cy="60" fill="none" stroke="var(--ledger)" stroke-width="18" stroke-dasharray="114.4 251.3" stroke-dashoffset="0.0" transform="rotate(-90 60 60)"/><circle class="seg" style="--d:0.08s;--da:44.0 251.3" r="40" cx="60" cy="60" fill="none" stroke="var(--ledger-soft)" stroke-width="18" stroke-dasharray="44.0 251.3" stroke-dashoffset="-115.6" transform="rotate(-90 60 60)"/><circle class="seg" style="--d:0.16s;--da:36.5 251.3" r="40" cx="60" cy="60" fill="none" stroke="#2BC48A" stroke-width="18" stroke-dasharray="36.5 251.3" stroke-dashoffset="-160.8" transform="rotate(-90 60 60)"/><circle class="seg" style="--d:0.24s;--da:21.4 251.3" r="40" cx="60" cy="60" fill="none" stroke="#9AA8B8" stroke-width="18" stroke-dasharray="21.4 251.3" stroke-dashoffset="-198.5" transform="rotate(-90 60 60)"/><circle class="seg" style="--d:0.32s;--da:16.4 251.3" r="40" cx="60" cy="60" fill="none" stroke="#C4CCD6" stroke-width="18" stroke-dasharray="16.4 251.3" stroke-dashoffset="-221.2" transform="rotate(-90 60 60)"/><circle class="seg" style="--d:0.40s;--da:11.4 251.3" r="40" cx="60" cy="60" fill="none" stroke="#E1E5EA" stroke-width="18" stroke-dasharray="11.4 251.3" stroke-dashoffset="-238.8" transform="rotate(-90 60 60)"/><text x="60" y="57" text-anchor="middle" class="d-big">₪8.9M</text><text x="60" y="71" text-anchor="middle" class="d-small">הוצאות השנה</text></svg>
+              <ul class="dlegend"><li><i style="background:var(--ledger)"></i><span>שכר</span><b class="num">46%</b></li><li><i style="background:var(--ledger-soft)"></i><span>שכירות</span><b class="num">18%</b></li><li><i style="background:var(--marker)"></i><span>מלאי</span><b class="num">15%</b></li><li><i style="background:#9AA8B8"></i><span>שיווק</span><b class="num">9%</b></li><li><i style="background:#C4CCD6"></i><span>אחזקה</span><b class="num">7%</b></li><li><i style="background:#E1E5EA"></i><span>אחר</span><b class="num">5%</b></li></ul>
+            </div>
+            <div class="heat-title"><span>שכר לפי חודש</span><span class="miss-key"><i></i>חודש בלי נתונים</span></div>
+            <div class="heat" aria-label="מפת חום חודשית של הוצאות שכר, יוני מסומן כחסר"><span class="cell h3" title="ינו"></span><span class="cell h2" title="פבר"></span><span class="cell h3" title="מרץ"></span><span class="cell h4" title="אפר"></span><span class="cell h3" title="מאי"></span><span class="cell miss" title="יונ">חסר</span><span class="cell h4" title="יול"></span><span class="cell h5" title="אוג"></span><span class="cell h3" title="ספט"></span><span class="cell h4" title="אוק"></span><span class="cell h2" title="נוב"></span><span class="cell h1" title="דצמ"></span></div>
+            <div class="heat-m" aria-hidden="true"><span>ינו</span><span>פבר</span><span>מרץ</span><span>אפר</span><span>מאי</span><span>יונ</span><span>יול</span><span>אוג</span><span>ספט</span><span>אוק</span><span>נוב</span><span>דצמ</span></div>
+          </div>
+        </figure>
+        <div class="show-text">
+          <h3>ניתוחי הוצאות ופילוחים</h3>
+          <p>לאן הכסף הולך, לפי סעיף, יחידה, אגף או תקופה. מזהים מגמות ומוקדי עלות במבט אחד.</p>
+          <ul class="ticks"><li>פילוח לפי כל מימד שקיים בדוח שלכם</li><li>חודש בלי נתונים מסומן כחסר ולא כאפס, כדי שאף החלטה לא תתקבל על מספר שגוי</li></ul>
+        </div>
+      </div>
+
+      <div class="extras">
         <div><h3>PDF ושיתוף בוואטסאפ ובמייל</h3><p>מוציאים דשבורד לישיבה בלחיצה ושולחים למי שצריך.</p></div>
-        <div><h3>בענן או אצלכם, לבחירתכם</h3><p>DashX יכולה לרוץ בענן, או על שרתים ברשת הפנימית של הארגון, כך שהנתונים לא יוצאים החוצה. בוחרים מה שמתאים למדיניות שלכם.</p></div>
+        <div><h3>בענן או אצלכם, לבחירתכם</h3><p>בענן, על השרתים שלכם או ברשת פנימית סגורה, לפי המדיניות שלכם.</p></div>
+        <div><h3>תמיד מעודכן</h3><p>כל דשבורד מציג מתי הדוח הופק ומתי עלה, כדי שכולם יודעים על איזה מספר הם מסתכלים.</p></div>
       </div>
     </div>
   </section>
@@ -648,6 +893,10 @@ footer a{color:#C9D6D3}
         <details open>
           <summary>צריך להחליף או לשנות את מערכת הנהלת החשבונות?</summary>
           <p>לא. DashX עובדת מהדוחות שאתם כבר מייצאים. אנחנו בונים מתאם לפורמט הקיים, ואתם ממשיכים לעבוד בדיוק כמו היום.</p>
+        </details>
+        <details>
+          <summary>איך עובד סוכן ה-AI, ומה עם פרטיות הנתונים?</summary>
+          <p>הסוכן עונה רק מתוך הנתונים שבמערכת, ורק על היחידות שמותרות למשתמש ששואל. כל תשובה מציגה את הנתונים שעליהם היא מבוססת, כל שאלה מתועדת ביומן הפעולות, ואפשר לכבות את הסוכן לגמרי בהגדרה אחת. נתונים אישיים, כמו שמות משתמשים וסיסמאות, לא נשלחים אליו. כיוון שהסוכן משפיע על פרטיות הנתונים ועל התמחור, מגדירים אותו בשיחה נפרדת, לפי מדיניות הארגון.</p>
         </details>
         <details>
           <summary>אפשר לבנות דשבורדים שמותאמים בדיוק לנו?</summary>
