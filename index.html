@@ -551,19 +551,26 @@ footer a{color:#D7F0E4}
 .askbox{border-color:transparent}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 
-/* pinned story */
-.story-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.story-stage{position:sticky;top:96px;order:2}
-.story-steps{order:1}
-.frame{position:relative;height:min(62vh,500px);background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -46px rgba(8,80,58,.65)}
-.frame-bar{display:flex;align-items:center;gap:.7rem;height:42px;padding:0 .9rem;border-bottom:1px solid var(--line);background:#F4F9F6}
+/* card chrome shared by timeline cards */
+.frame-bar{display:flex;align-items:center;gap:.7rem;height:40px;padding:0 .9rem;border-bottom:1px solid var(--line);background:#F4F9F6}
 .dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#D3E3DB}
 .frame-title{font-size:.82rem;font-weight:700;color:var(--muted)}
-.frame[data-step="1"] .frame-title::after{content:attr(data-t1)}.frame[data-step="2"] .frame-title::after{content:attr(data-t2)}
-.frame[data-step="3"] .frame-title::after{content:attr(data-t3)}.frame[data-step="4"] .frame-title::after{content:attr(data-t4)}
-.layer{position:absolute;inset:42px 0 0 0;padding:1.1rem 1.2rem;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);pointer-events:none}
-.frame[data-step="1"] .l1,.frame[data-step="2"] .l2,.frame[data-step="3"] .l3,.frame[data-step="4"] .l3,.frame[data-step="4"] .l4{opacity:1;transform:none}
-.frame[data-step="4"] .l3{opacity:.25;filter:blur(1px)}
+/* hover micro-interactions (fine pointers only) */
+@media (hover:hover) and (pointer:fine){
+  .shot,.chat,.extras>div,.flex-list>div,.compare>div{transition:transform .25s var(--ease-out),box-shadow .25s ease}
+  .shot:hover,.chat:hover{transform:translateY(-3px);box-shadow:0 44px 80px -40px rgba(8,80,58,.6)}
+  .extras>div:hover,.flex-list>div:hover{transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .askbox::before{animation:spin 6s linear infinite}
+  @keyframes spin{to{--ang:360deg}}
+  .live i{animation:live 2s ease-out infinite}
+  @keyframes live{70%{box-shadow:0 0 0 8px rgba(43,196,138,0)}100%{box-shadow:0 0 0 0 rgba(43,196,138,0)}}
+}
+@media (prefers-reduced-motion:reduce){.layer,.bars3 span{transition:opacity .3s ease}.layer{transform:none}}
+
+
+/* timeline card contents */
 .note-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7rem}
 .note-head b{font-size:1.15rem;font-weight:800}.note-head span{font-size:.78rem;color:var(--muted)}
 .needs{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
@@ -584,52 +591,59 @@ footer a{color:#D7F0E4}
 .k3 div{background:#F4F9F6;border-radius:10px;padding:.55rem .7rem}
 .k3 small{display:block;font-size:.72rem;color:var(--muted)}.k3 b{display:block;font-size:1.25rem;font-weight:800}
 .k3 em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--ledger)}.k3 em.bad{color:var(--loss)}
-.bars3{display:flex;align-items:flex-end;gap:1rem;height:calc(100% - 150px);padding:0 .4rem;border-bottom:2px solid var(--line);margin-bottom:1.6rem}
+.bars3{display:flex;align-items:flex-end;gap:1rem;padding:0 .4rem;border-bottom:2px solid var(--line);margin-bottom:1.6rem}
 .bars3 span{flex:1;height:var(--h);background:linear-gradient(to top,var(--ledger),#2BC48A);border-radius:8px 8px 0 0;position:relative;transform-origin:bottom;transition:transform .7s var(--ease-out)}
 .bars3 span:nth-child(2){background:var(--loss)}
 .bars3 i{position:absolute;bottom:-1.5rem;inset-inline:0;text-align:center;font-style:normal;font-size:.75rem;color:var(--muted)}
-.frame:not([data-step="3"]):not([data-step="4"]) .bars3 span{transform:scaleY(0)}
 .bars3 span:nth-child(2){transition-delay:.06s}.bars3 span:nth-child(3){transition-delay:.12s}.bars3 span:nth-child(4){transition-delay:.18s}
-.l4{display:flex;flex-direction:column;justify-content:center;gap:.7rem;padding:1.6rem}
+
 .q4{align-self:flex-start;background:var(--ledger);color:#fff;border-radius:14px 14px 14px 4px;padding:.6rem .9rem;font-weight:500;box-shadow:0 12px 24px -14px rgba(8,80,58,.8)}
 .a4{align-self:flex-end;display:flex;gap:.55rem;max-width:90%;background:#fff;border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:.7rem .9rem;box-shadow:0 20px 40px -24px rgba(8,80,58,.7)}
 .a4 p{margin:0;font-size:.92rem}.a4 b{color:var(--ledger-deep)}.a4 .spark{flex:none;margin-top:.2rem}
 .live{align-self:center;display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;color:var(--ledger-deep);background:var(--mint);border-radius:999px;padding:.3rem .8rem}
 .live i{width:8px;height:8px;border-radius:50%;background:#2BC48A;box-shadow:0 0 0 0 rgba(43,196,138,.6)}
-.chap{position:relative;min-height:52vh;padding:1.2rem 0 1.2rem;padding-inline-start:3.6rem;opacity:.35;transition:opacity .4s ease}
-.chap.on{opacity:1}
-.chap-n{position:absolute;inset-inline-start:0;top:1.1rem;width:2.5rem;height:2.5rem;border-radius:12px;display:grid;place-items:center;font-weight:800;color:var(--ledger);background:var(--mint);transition:background-color .3s,color .3s}
-.chap.on .chap-n{background:var(--ledger);color:#fff}
-.chap h3{font-size:1.5rem;margin-bottom:.4rem}
-.chap p{color:var(--muted)}
-.chap:last-child{min-height:40vh}
-@media (max-width:900px){
-  .story-grid{grid-template-columns:1fr;gap:1rem}
-  .story-stage{order:0;top:72px;z-index:3}
-  .story-steps{order:1}
-  .story-steps .intro{order:-1}
-  .frame{height:300px}
+.raw td:nth-child(3),.raw th:nth-child(3){display:none}
+.bars3 span{transform:none}
+/* ===== how it works: timeline with a filling line ===== */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before,.tl::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:19px;width:3px;border-radius:3px;background:var(--line)}
+.tl::after{background:linear-gradient(to bottom,var(--ledger),#2BC48A);transform-origin:top;transform:scaleY(var(--p))}
+.tl-step{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(1.2rem,4vw,3.5rem);align-items:center;padding:clamp(1.5rem,4vw,2.5rem) 0;padding-inline-start:64px}
+.tl-dot{position:absolute;inset-inline-start:0;top:calc(50% - 21px);z-index:1;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;background:var(--sheet);color:var(--muted);border:2px solid var(--line);transition:background-color .35s,color .35s,border-color .35s,transform .35s var(--ease-out)}
+.tl-step.lit .tl-dot{background:var(--ledger);border-color:var(--ledger);color:#fff;transform:scale(1.06)}
+.tl-text h3{font-size:1.5rem;margin-bottom:.45rem}
+.tl-text p{color:var(--muted);margin:0}
+.tl-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(8,80,58,.6)}
+.tl-body{padding:1rem 1.1rem}
+.s3 .tl-body{height:250px;display:flex;flex-direction:column}
+.s3 .bars3{flex:1;height:auto}
+.s4 .tl-body{display:flex;flex-direction:column;gap:.7rem}
+@media (max-width:860px){
+  .tl-step{grid-template-columns:1fr;align-items:start;padding-inline-start:56px}
+  .tl::before,.tl::after{inset-inline-start:17px}
+  .tl-dot{top:1.6rem;width:38px;height:38px}
+  .tl-text h3{font-size:1.25rem}
   .raw td:nth-child(3),.raw th:nth-child(3){display:none}
-  .chap{min-height:46vh;padding-inline-start:3.2rem;padding-top:2.4rem}
-  .chap-n{top:2.3rem}
-  .chap h3{font-size:1.25rem}
-}
-/* on phones the intro sits above the pinned frame */
-@media (max-width:900px){.story-grid{display:flex;flex-direction:column;align-items:stretch}.story-stage{width:100%;background:var(--sheet);padding-bottom:.6rem}.chap{background:var(--sheet)}.story-steps{display:contents}.story-steps .intro{order:0}.story-stage{order:1}.chap{order:2}}
-
-/* hover micro-interactions (fine pointers only) */
-@media (hover:hover) and (pointer:fine){
-  .shot,.chat,.extras>div,.flex-list>div,.compare>div{transition:transform .25s var(--ease-out),box-shadow .25s ease}
-  .shot:hover,.chat:hover{transform:translateY(-3px);box-shadow:0 44px 80px -40px rgba(8,80,58,.6)}
-  .extras>div:hover,.flex-list>div:hover{transform:translateY(-2px)}
+  .raw{font-size:.72rem}
 }
 @media (prefers-reduced-motion:no-preference){
-  .askbox::before{animation:spin 6s linear infinite}
-  @keyframes spin{to{--ang:360deg}}
-  .live i{animation:live 2s ease-out infinite}
-  @keyframes live{70%{box-shadow:0 0 0 8px rgba(43,196,138,0)}100%{box-shadow:0 0 0 0 rgba(43,196,138,0)}}
+  .js .tl-card{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+  .js .tl-step[data-visible] .tl-card{opacity:1;transform:none;transition-delay:.1s}
+  .js .s3 .bars3 span{transform:scaleY(0)}
+  .js .s3[data-on] .bars3 span,.js .tl-step[data-visible] .s3 .bars3 span{transform:none;transition-delay:.35s}
+  .js .s3 .bars3 span:nth-child(2){transition-delay:.42s}.js .s3 .bars3 span:nth-child(3){transition-delay:.49s}.js .s3 .bars3 span:nth-child(4){transition-delay:.56s}
+  .js .s4 .q4,.js .s4 .a4,.js .s4 .live{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+  .js .tl-step[data-visible] .s4 .q4{opacity:1;transform:none;transition-delay:.3s}
+  .js .tl-step[data-visible] .s4 .a4{opacity:1;transform:none;transition-delay:1s}
+  .js .tl-step[data-visible] .s4 .live{opacity:1;transform:none;transition-delay:1.6s}
+  .js .needs li,.js .raw tr{opacity:0;transition:opacity .4s ease}
+  .js .tl-step[data-visible] .needs li,.js .tl-step[data-visible] .raw tr{opacity:1}
+  .js .tl-step[data-visible] .needs li:nth-child(2),.js .tl-step[data-visible] .raw tr:nth-child(2){transition-delay:.25s}
+  .js .tl-step[data-visible] .needs li:nth-child(3),.js .tl-step[data-visible] .raw tr:nth-child(3){transition-delay:.35s}
+  .js .tl-step[data-visible] .needs li:nth-child(4),.js .tl-step[data-visible] .raw tr:nth-child(4){transition-delay:.45s}
+  .js .tl-step[data-visible] .needs li:nth-child(5),.js .tl-step[data-visible] .raw tr:nth-child(5){transition-delay:.55s}
+  .js .tl-step[data-visible] .raw tr:nth-child(n+6){transition-delay:.65s}
 }
-@media (prefers-reduced-motion:reduce){.layer,.bars3 span{transition:opacity .3s ease}.layer{transform:none}}
 </style>
 </head>
 <body>
@@ -704,17 +718,25 @@ footer a{color:#D7F0E4}
     </div>
   </section>
 
-  <section id="how" class="story band" aria-labelledby="how-h">
-    <div class="wrap story-grid">
-      <div class="story-stage" aria-hidden="true">
-        <div class="frame" data-step="1">
-          <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-title" data-t1="שיחת אפיון" data-t2="המידע הגולמי שלכם" data-t3="DashX: הנהלה" data-t4="DashX: סניף חיפה"></span></div>
-          <div class="layer l1">
+  <section id="how" class="band" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="intro">
+          <h2 id="how-h">איך זה עובד: מתחילים מהצרכים שלכם</h2>
+          <p class="lead">אין שני ארגונים עם אותם נתונים ואותן שאלות. לכן כל פרויקט מתחיל בשיחת אפיון, ורק אחרי שהבנו מה ההנהלה והמנהלים צריכים לראות, אנחנו בונים.</p>
+        </div>
+      <ol class="tl" style="--p:0">
+        <li class="tl-step" data-reveal>
+          <span class="tl-dot" aria-hidden="true">1</span>
+          <div class="tl-text"><h3>שיחת אפיון</h3><p>מכירים את המבנה הארגוני, את המידע שיש לכם היום, את ההחלטות שמתקבלות ממנו ומה חסר בו.</p></div>
+          <div class="tl-card s1" aria-hidden="true"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-title">שיחת אפיון</span></div><div class="tl-body">
             <div class="note-head"><b>מה ההנהלה צריכה לראות?</b><span>סיכום שיחת אפיון</span></div>
             <ul class="needs"><li>רווח והפסד לכל סניף</li><li>שכר מול תקציב, כל חודש</li><li>השוואה לאשתקד</li><li>מנהל סניף רואה רק את שלו</li><li>שאלות חופשיות לסוכן AI</li></ul>
-            <div class="mini-org"><span class="o-top">הנהלה</span><span class="o-mid">אזור צפון</span><span class="o-mid">אזור מרכז</span><span class="o-leaf">חיפה</span><span class="o-leaf">עפולה</span><span class="o-leaf">כרמיאל</span><span class="o-leaf">ת"א</span></div>
-          </div>
-          <div class="layer l2">
+            <div class="mini-org"><span class="o-top">הנהלה</span><span class="o-mid">אזור צפון</span><span class="o-mid">אזור מרכז</span><span class="o-leaf">חיפה</span><span class="o-leaf">עפולה</span><span class="o-leaf">כרמיאל</span><span class="o-leaf">ת"א</span></div></div></div>
+        </li>
+        <li class="tl-step" data-reveal>
+          <span class="tl-dot" aria-hidden="true">2</span>
+          <div class="tl-text"><h3>המידע הגולמי, מכל מערכת</h3><p>הנהלת חשבונות, ERP, תקציב או גיליונות ידניים. אתם שולחים דוגמה, ואנחנו בונים לה מתאם, בלי לשנות אצלכם כלום.</p></div>
+          <div class="tl-card s2" aria-hidden="true"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-title">המידע הגולמי שלכם</span></div><div class="tl-body">
             <div class="srcs"><span><i class="x">XLS</i>הנהלת חשבונות</span><span><i class="c">CSV</i>תקציב 2026</span><span><i class="e">ERP</i>מכירות</span></div>
             <table class="raw"><tr><th>יחידה</th><th>סעיף</th><th>סיווג</th><th>09-2026</th><th>10-2026</th></tr>
               <tr><td>חיפה</td><td>מכירות</td><td>הכנסות</td><td class="n">-412,300</td><td class="n">-398,750</td></tr>
@@ -722,29 +744,24 @@ footer a{color:#D7F0E4}
               <tr class="hl"><td>חיפה</td><td>שכר</td><td>הוצאות</td><td class="n">184,880</td><td class="n">212,310</td></tr>
               <tr><td>עפולה</td><td>מכירות</td><td>הכנסות</td><td class="n">-131,500</td><td class="n">-127,940</td></tr>
               <tr><td>כרמיאל</td><td>מלאי</td><td>הוצאות</td><td class="n">41,300</td><td class="n">43,870</td></tr>
-              <tr><td>מטה</td><td>שכר</td><td>הוצאות</td><td class="n">88,000</td><td class="n">88,000</td></tr></table>
-          </div>
-          <div class="layer l3">
+              <tr><td>מטה</td><td>שכר</td><td>הוצאות</td><td class="n">88,000</td><td class="n">88,000</td></tr></table></div></div>
+        </li>
+        <li class="tl-step" data-reveal>
+          <span class="tl-dot" aria-hidden="true">3</span>
+          <div class="tl-text"><h3>דשבורדים לפי המבנה שלכם</h3><p>מדדים, תצוגות והרשאות לפי תפקיד. ההנהלה רואה הכל, וכל מנהל רואה את היחידה שלו.</p></div>
+          <div class="tl-card s3" aria-hidden="true"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-title">DashX: הנהלה</span></div><div class="tl-body">
             <div class="k3"><div><small>הכנסות השנה</small><b class="num">₪9.04M</b><em class="num">+6%</em></div><div><small>רווח</small><b class="num">₪140K</b><em class="bad">מתחת לתקציב</em></div><div><small>סניפים</small><b class="num">4</b><em>2 חורגים</em></div></div>
-            <div class="bars3"><span style="--h:78%"><i>חיפה</i></span><span style="--h:52%"><i>עפולה</i></span><span style="--h:61%"><i>כרמיאל</i></span><span style="--h:34%"><i>ת"א</i></span></div>
-          </div>
-          <div class="layer l4">
+            <div class="bars3"><span style="--h:78%"><i>חיפה</i></span><span style="--h:52%"><i>עפולה</i></span><span style="--h:61%"><i>כרמיאל</i></span><span style="--h:34%"><i>ת"א</i></span></div></div></div>
+        </li>
+        <li class="tl-step" data-reveal>
+          <span class="tl-dot" aria-hidden="true">4</span>
+          <div class="tl-text"><h3>עולים לאוויר, והסוכן עונה</h3><p>מכאן כל עדכון של הנתונים מעדכן את הדשבורדים לבד, וכל שאלה מקבלת תשובה מהסוכן תוך שניות.</p></div>
+          <div class="tl-card s4" aria-hidden="true"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-title">DashX: סניף חיפה</span></div><div class="tl-body">
             <div class="q4">למה הרווח בחיפה ירד באוקטובר?</div>
             <div class="a4"><span class="spark">AI</span><p>רוב הפער מהשכר: <b class="num">₪212K</b> מול תקציב של <b class="num">₪186K</b>, שלושה חודשים ברצף. ההכנסות כמעט לא השתנו.</p></div>
-            <div class="live"><i></i>מתעדכן לבד עם כל קובץ חדש</div>
-          </div>
-        </div>
-      </div>
-      <div class="story-steps">
-        <div class="intro">
-          <h2 id="how-h">איך זה עובד: מתחילים מהצרכים שלכם</h2>
-          <p class="lead">אין שני ארגונים עם אותם נתונים ואותן שאלות. לכן כל פרויקט מתחיל בשיחת אפיון, ורק אחרי שהבנו מה ההנהלה והמנהלים צריכים לראות, אנחנו בונים.</p>
-        </div>
-        <article class="chap" data-step="1"><span class="chap-n">1</span><h3>שיחת אפיון</h3><p>מכירים את המבנה הארגוני, את המידע שיש לכם היום, את ההחלטות שמתקבלות ממנו ומה חסר בו.</p></article>
-        <article class="chap" data-step="2"><span class="chap-n">2</span><h3>המידע הגולמי, מכל מערכת</h3><p>הנהלת חשבונות, ERP, תקציב או גיליונות ידניים. אתם שולחים דוגמה, ואנחנו בונים לה מתאם, בלי לשנות אצלכם כלום.</p></article>
-        <article class="chap" data-step="3"><span class="chap-n">3</span><h3>דשבורדים לפי המבנה שלכם</h3><p>מדדים, תצוגות והרשאות לפי תפקיד. ההנהלה רואה הכל, וכל מנהל רואה את היחידה שלו.</p></article>
-        <article class="chap" data-step="4"><span class="chap-n">4</span><h3>עולים לאוויר, והסוכן עונה</h3><p>מכאן כל עדכון של הנתונים מעדכן את הדשבורדים לבד, וכל שאלה מקבלת תשובה מהסוכן תוך שניות.</p></article>
-      </div>
+            <div class="live"><i></i>מתעדכן לבד עם כל קובץ חדש</div></div></div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1062,7 +1079,7 @@ footer a{color:#D7F0E4}
           const h=Math.sin(wx*.006+t*.5+z*1.3)*.9+Math.sin(wx*.0023-t*.32+z*.55)*1.2+Math.sin((wx*.004+z)*1.7+t*.21)*.5;
           const x=W/2+wx*k,y=hz+(H-hz)*k-h*20*k;
           if(x<-4||x>W+4)continue;
-          const r=Math.max(.6,2.2*k),a=.05+.2*k;
+          const r=Math.max(.5,1.8*k),a=.03+.12*k;
           g.fillStyle=`rgba(79,101,94,${a})`;
           if(r>1.1){g.beginPath();g.arc(x,y,r,0,6.283);g.fill()}else g.fillRect(x-r,y-r,r*2,r*2);
         }
@@ -1076,13 +1093,18 @@ footer a{color:#D7F0E4}
       raf=requestAnimationFrame(loop);
     }
   }
-  // pinned story: the chapter in the middle of the screen drives the frame
-  const frame=document.querySelector('.frame'),chaps=[...document.querySelectorAll('.chap')];
-  if(frame&&chaps.length){
-    const setStep=n=>{frame.dataset.step=n;chaps.forEach(ch=>ch.classList.toggle('on',ch.dataset.step==n))};
-    setStep(1);
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(e.target.dataset.step)}),{rootMargin:'-45% 0px -45% 0px'});
-    chaps.forEach(ch=>io.observe(ch));
+}
+</script>
+<script>
+{
+  // timeline: the line fills with scroll and lights each step it reaches
+  const tl=document.querySelector('.tl');
+  if(tl){
+    const steps=[...tl.querySelectorAll('.tl-step')];let ticking=false;
+    const upd=()=>{ticking=false;const r=tl.getBoundingClientRect(),mid=innerHeight*.6;
+      const p=Math.min(1,Math.max(0,(mid-r.top)/r.height));tl.style.setProperty('--p',p.toFixed(3));
+      steps.forEach(st=>{const d=st.querySelector('.tl-dot').getBoundingClientRect();st.classList.toggle('lit',d.top+d.height/2<mid)})};
+    addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
   }
 }
 </script>
