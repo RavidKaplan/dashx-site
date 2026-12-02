@@ -253,7 +253,7 @@ footer a{color:#D7F0E4}
 .adapter::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--marker);opacity:0}
 
 /* compare: strike on the old way, ticks on the new */
-.compare .old li span{background:linear-gradient(var(--loss),var(--loss)) no-repeat right 55%/0% 1.5px}
+.compare .old li span{background:linear-gradient(rgba(180,69,47,.32),rgba(180,69,47,.32)) no-repeat right 55%/0% 1px}
 .compare .new li{display:flex;gap:.55rem;align-items:baseline}
 .tick{width:16px;height:16px;flex:none;align-self:center;fill:none;stroke:var(--ledger);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .tick path{stroke-dasharray:20;stroke-dashoffset:0}
@@ -326,7 +326,7 @@ footer a{color:#D7F0E4}
   .js .steps li:nth-child(2){transition-delay:.22s}.js .steps li:nth-child(3){transition-delay:.44s}.js .steps li:nth-child(4){transition-delay:.66s}
 
   .js .compare .old li span{transition:background-size .5s var(--ease-in-out),color .5s ease}
-  .js .compare[data-visible] .old li span{background-size:100% 1.5px;color:var(--muted)}
+  .js .compare[data-visible] .old li span{background-size:100% 1px;color:var(--muted)}
   .js .compare .old li:nth-child(2) span{transition-delay:.08s}.js .compare .old li:nth-child(3) span{transition-delay:.14s}.js .compare .old li:nth-child(4) span{transition-delay:.18s}
   .js .compare .new li{opacity:0;transform:translateX(-10px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
   .js .compare[data-visible] .new li{opacity:1;transform:none;transition-delay:.45s}
