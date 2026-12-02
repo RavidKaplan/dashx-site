@@ -659,7 +659,7 @@ html.menu-open{overflow:hidden}
 
 /* header contact: phone icon on mobile, soft pill with label on desktop */
 .call{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;height:38px;padding:0 1rem;border-radius:999px;background:var(--mint);color:var(--ledger-deep);font-weight:600;font-size:.95rem;text-decoration:none;transition:background-color .2s}
-.call:hover{background:#CDEBDD}
+@media (hover:hover){.call:hover{background:#CDEBDD}}
 .call svg{width:17px;height:17px;flex:none}
 .call:focus-visible{outline:3px solid var(--ledger);outline-offset:2px}
 @media (max-width:820px){.call{width:42px;height:42px;padding:0;border-radius:12px;background:#fff;border:1.5px solid var(--line);color:var(--ledger)}.call span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.call svg{width:19px;height:19px}}
@@ -1128,6 +1128,13 @@ html.menu-open{overflow:hidden}
     const all=()=>segs.forEach((c,k)=>put(c,st[k]));all();addEventListener('resize',all);document.fonts&&document.fonts.ready.then(all);
     const tick=()=>{const k=Math.floor(Math.random()*segs.length),n=segs[k].children.length-1;let q;do q=Math.floor(Math.random()*n);while(q===st[k]);st[k]=q;put(segs[k],q)};
     if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!t)t=setInterval(tick,1500)}else{clearInterval(t);t=null}}).observe(cfg)}
+}
+</script>
+<script>
+{
+  // in-page links: always scroll, even when the URL already ends with the same hash; drop focus so taps leave no state behind
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]:not(.skip)');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+    e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#'+t.id);a.blur()});
 }
 </script>
 </body>
