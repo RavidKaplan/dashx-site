@@ -425,7 +425,7 @@ footer a{color:#D7F0E4}
 .caret{display:inline-block;width:2px;height:1.1em;background:var(--ledger);vertical-align:-3px;margin-inline-start:2px}
 .go{width:42px;height:42px;border-radius:12px;background:var(--ledger);display:grid;place-items:center;color:#fff;flex:none}
 .go svg{width:22px;height:22px}
-.ans{border-top:1px solid var(--line);background:linear-gradient(#FBFDFC,#F3F8F5);padding:1rem;display:grid;grid-template-columns:1fr 1.05fr;gap:1rem;align-items:center;min-height:200px;transition:opacity .35s ease}
+.ans{border-top:1px solid var(--line);background:linear-gradient(#FBFDFC,#F3F8F5);padding:1rem;display:grid;grid-template-columns:1fr 1.05fr;gap:1rem;align-items:center;min-height:200px}
 .typing{grid-column:1/-1;justify-self:start;align-self:start;display:inline-flex;gap:6px;padding:.7rem .95rem;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.35;animation:typing 1s ease-in-out infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -441,7 +441,8 @@ footer a{color:#D7F0E4}
 .ans>div+div{animation-delay:.08s}
 @keyframes ans-in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.ans>div,.ans>.typing{animation:none}}
-.ans.out{opacity:0;transition-duration:.25s}
+.ans>*{transition:opacity .25s ease}
+.ans.out>*{opacity:0}
 .ans p{margin:0;font-size:.98rem;max-width:none}
 .ans p b{color:var(--ledger-deep)}
 .ans .src{display:block;margin-top:.5rem;font-size:.76rem;color:var(--muted)}
@@ -616,7 +617,8 @@ footer a{color:#D7F0E4}
 .ring .pick[aria-pressed=true] .ico{background:#fff;color:var(--ledger);transform:scale(1.15)}
 .ring .pick[aria-pressed=true] b{color:#fff}
 @media (hover:hover) and (pointer:fine){.ring .pick:hover .ico{background:rgba(255,255,255,.22)}}
-.who-origin{text-align:center;color:#D7F0E4;margin:2.2rem auto 0}.who-origin b{color:#fff}
+.who-origin{text-align:center;color:#D7F0E4;margin:2.2rem auto 0}
+@media (max-width:640px){.who-origin{font-size:clamp(14px,4vw,17px)}}.who-origin b{color:#fff}
 @media (max-width:900px){.ring{grid-template-columns:repeat(5,1fr);row-gap:1.3rem}}
 @media (max-width:560px){
   .who-head,.who-origin{text-align:start}
@@ -1006,7 +1008,13 @@ html.menu-open{overflow:hidden}
       typing=setInterval(()=>{qtext.textContent=str.slice(0,++n);if(n>=str.length){clearInterval(typing);
         ans.innerHTML='<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>';ans.classList.remove('out');
         timer=setTimeout(()=>{ans.classList.add('out');timer=setTimeout(()=>{render(i);ans.classList.remove('out');timer=setTimeout(next,REVEAL+read(i))},300)},PAUSE)}},38)};
-    qtext.textContent=Q[0].q;render(0);
+    // keep the box one height: reserve the tallest answer at this width, so the dots and the answers never make it jump
+    const qbox=qtext.parentElement;
+    const fit=()=>{ans.style.minHeight='';qbox.style.minHeight='';let h=0,qh=0;const keep=ans.innerHTML,kq=qtext.textContent;
+      Q.forEach((x,k)=>{render(k);h=Math.max(h,Math.ceil(ans.getBoundingClientRect().height));qtext.textContent=x.q;qh=Math.max(qh,Math.ceil(qbox.getBoundingClientRect().height))});
+      ans.innerHTML=keep;qtext.textContent=kq;ans.style.minHeight=h+'px';qbox.style.minHeight=qh+'px'};
+    let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fit()}});
+    qtext.textContent=Q[0].q;render(0);rw=innerWidth;fit();if(document.fonts)document.fonts.ready.then(fit);
     if(reduce)setInterval(()=>{cur=(cur+1)%Q.length;qtext.textContent=Q[cur].q;render(cur)},9000);
     else timer=setTimeout(next,REVEAL+read(0));
   }
