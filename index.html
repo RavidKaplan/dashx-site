@@ -692,6 +692,7 @@ html.menu-open{overflow:hidden}
 .cfg .seg em{position:absolute;top:3px;bottom:3px;border-radius:8px;background:#fff;box-shadow:0 3px 10px -4px rgba(8,80,58,.45);transition:right .8s var(--ease-out),width .8s var(--ease-out)}
 @media (max-width:520px){.cfg-row{grid-template-columns:1fr;gap:.45rem}.cfg .seg b{font-size:.8rem;padding:5px 2px}}
 @media (prefers-reduced-motion:reduce){.cfg .seg em,.cfg .seg b{transition:none}}
+.lead-def{display:block;color:var(--ink);margin-bottom:.25em}
 </style>
 </head>
 <body>
@@ -727,7 +728,7 @@ html.menu-open{overflow:hidden}
     <canvas class="terrain" aria-hidden="true"></canvas>
     <div class="wrap">
       <h1 id="h1">תשאלו את הדוחות שלכם <span>כל שאלה</span></h1>
-      <p class="lead">אנחנו לוקחים את <b>המידע הגולמי</b> שלכם, לא משנה באיזו מערכת אתם עובדים, והופכים אותו ל<b>דשבורדים ניהוליים</b> ול<b>סוכן AI</b> שעונה בעברית, עם המספרים. ההנהלה ומנהלי היחידות מקבלים תשובות, לא עוד גיליון. בלי להחליף מערכת.</p>
+      <p class="lead"><b class="lead-def">Whyboard הוא מערכת דשבורדים ניהוליים עם סוכן AI.</b> להנהלה ולמנהלי יחידות בארגונים עם כמה סניפים או אגפים. רווח והפסד, תקציב מול ביצוע ותחזית לכל יחידה, ותשובה בעברית לכל שאלה. מתחבר למערכות שכבר יש לכם, ואנחנו מקימים את הכל.</p>
       <div class="askbox" id="askbox">
         <div class="ask-in"><span class="spark">AI</span><span class="q"><span id="qtext">למה הרווח בסניף חיפה ירד באוקטובר?</span><span class="caret" aria-hidden="true"></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h13M12 6l-6 6 6 6"/></svg></span></div>
         <div class="ans" id="ans"></div>
