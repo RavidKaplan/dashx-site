@@ -355,6 +355,13 @@ footer a{color:#D7F0E4}
   .js [data-reveal]>*{transition:opacity .4s ease}
 }
 
+/* chips and legends inside product shots */
+.chips{display:flex;gap:.3rem;flex-wrap:wrap}
+.chips span{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:.12rem .55rem;color:var(--muted);white-space:nowrap}
+.chips span.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.74rem;color:var(--muted);margin-top:.35rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px}
 /* ===== product screenshots (demo data) ===== */
 :root{--ledger-soft:#A9DCC5}
 .demo-note{font-size:.9rem;color:var(--muted);margin-top:-.4rem}
@@ -686,14 +693,14 @@ footer a{color:#D7F0E4}
     <div class="wrap ai-grid">
       <div class="ai-copy">
         <h2 id="ai-h">סוכן AI ששואלים אותו הכל, ובונה דשבורדים תוך כדי שיחה</h2>
-        <p class="lead">כל שאלה שהדשבורד לא עונה עליה הגיעה עד היום למנהל הכספים, או שלא נשאלה בכלל. ב-DashX לכל מנהל יש סוכן AI שמכיר את הנתונים של היחידה שלו ועונה מיד.</p>
+        <p class="lead">לכל מנהל יש סוכן שמכיר את הנתונים של היחידה שלו ועונה מיד.</p>
         <ul class="ai-points">
-          <li><b>תשובות עם מספרים ומקור.</b> כל תשובה נשענת רק על הנתונים שבמערכת, ומתחתיה מופיעה הטבלה שעליה היא מבוססת ומועד הפקת הדוח.</li>
-          <li><b>דשבורדים on the fly.</b> מבקשים במילים, למשל "תראה לי מגמת שכר בכל הסניפים", והדשבורד נבנה מול העיניים, בעיצוב של המערכת. אהבתם? שומרים אותו בלחיצה.</li>
-          <li><b>רואה רק מה שמותר לכם.</b> הסוכן כפוף לאותן הרשאות כמו הדשבורדים. מנהל סניף שואל רק על הסניף שלו.</li>
-          <li><b>אומר כשהוא לא יודע.</b> אם הנתונים לא מסבירים משהו, הסוכן אומר את זה במפורש במקום לנחש.</li>
+          <li><b>תשובות עם מקור.</b> כל מספר מגיע מהנתונים, עם הטבלה ומועד הדוח.</li>
+          <li><b>דשבורדים on the fly.</b> מבקשים במילים, מקבלים דשבורד ושומרים בלחיצה.</li>
+          <li><b>רק מה שמותר לכם.</b> אותן הרשאות כמו בדשבורדים.</li>
+          <li><b>בלי ניחושים.</b> כשהנתונים לא עונים, הסוכן אומר את זה.</li>
         </ul>
-        <p class="ai-note">את סוכן ה-AI מגדירים בשיחה נפרדת, כי הוא משפיע על פרטיות הנתונים ועל התמחור. רוצים לשמוע עוד? <a href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%95%D7%9B%D7%9F%20%D7%94-AI%20%D7%A9%D7%9C%20DashX" rel="noopener">קבעו שיחה על הסוכן</a></p>
+        <p class="ai-note">את הסוכן מגדירים בשיחה נפרדת, כי הוא משפיע על פרטיות ותמחור. <a href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%95%D7%9B%D7%9F%20%D7%94-AI%20%D7%A9%D7%9C%20DashX" rel="noopener">קבעו שיחה על הסוכן</a></p>
       </div>
       <div class="chat" data-reveal role="img" aria-label="דוגמה לשיחה עם סוכן ה-AI: שאלה על ירידה ברווח, תשובה עם מספרים, ובקשה לדשבורד שנבנה מיד">
         <div class="chat-head" aria-hidden="true"><span class="spark">AI</span><b>הסוכן של DashX</b><span class="chat-scope">סניף חיפה, אוקטובר 2026</span></div>
@@ -799,16 +806,16 @@ footer a{color:#D7F0E4}
     <div class="wrap flex">
       <div>
         <h2 id="flex-h">גמישים: המערכת מתאימה את עצמה אליכם</h2>
-        <p class="lead">רוב כלי ה-BI מבקשים מהארגון להתאים את עצמו לכלי. אצלנו זה הפוך. אנחנו לומדים איך אתם עובדים, ובונים את DashX סביב זה.</p>
-        <p>נשמח לשבת איתכם ולאפיין את מה שנכון לארגון שלכם, גם אם עוד לא ברור לכם מה בדיוק אתם צריכים. בשביל זה יש שיחת אפיון.</p>
+        <p class="lead">רוב כלי ה-BI מבקשים מכם להתאים את עצמכם לכלי. אצלנו זה הפוך.</p>
+        <p>נשמח לאפיין איתכם מה נכון לארגון, גם אם עוד לא ברור.</p>
       </div>
       <dl class="flex-list" data-reveal>
-        <div><dt>כל פורמט דוח</dt><dd>גם דוח עם עמודה לכל חודש, שורות סיכום וכותרות כפולות. המתאם יודע לקרוא אותו כמו שהוא.</dd></div>
-        <div><dt>כל מבנה ארגוני</dt><dd>סניפים, אזורים, פרויקטים, מחלקות או חברות בנות, בכמה רמות שצריך.</dd></div>
-        <div><dt>המדדים שלכם</dt><dd>ההגדרות של הכנסה, הוצאה ורווח לפי הסיווגים אצלכם, ולא לפי תבנית כללית.</dd></div>
-        <div><dt>תצוגה לפי תפקיד</dt><dd>מה שההנהלה צריכה בישיבה שונה ממה שמנהל סניף צריך ביום ראשון בבוקר.</dd></div>
-        <div><dt>התקנה לפי המדיניות שלכם</dt><dd>בענן, על השרתים שלכם או ברשת פנימית סגורה. הכל אפשרי.</dd></div>
-        <div><dt>גדלים איתכם</dt><dd>יחידה חדשה מופיעה בדוח? היא מקבלת דשבורד ומשתמש אוטומטית. צריך דוח נוסף? בונים לו מתאם.</dd></div>
+        <div><dt>כל פורמט</dt><dd>גם דוחות מורכבים, כמו שהם.</dd></div>
+        <div><dt>כל מבנה ארגוני</dt><dd>סניפים, פרויקטים, מחלקות או חברות בנות.</dd></div>
+        <div><dt>המדדים שלכם</dt><dd>לפי הסיווגים אצלכם, לא לפי תבנית.</dd></div>
+        <div><dt>תצוגה לפי תפקיד</dt><dd>הנהלה ומנהל סניף רואים מה שכל אחד צריך.</dd></div>
+        <div><dt>התקנה לפי המדיניות</dt><dd>בענן, בשרתים שלכם או ברשת סגורה.</dd></div>
+        <div><dt>גדלים איתכם</dt><dd>יחידה חדשה מקבלת דשבורד אוטומטית.</dd></div>
       </dl>
     </div>
   </section>
