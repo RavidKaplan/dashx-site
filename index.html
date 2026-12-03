@@ -639,6 +639,9 @@ footer a{color:#D7F0E4}
 .ftab-ind{position:absolute;bottom:0;height:3px;border-radius:3px;background:var(--ledger);transition:right .35s var(--ease-out),width .35s var(--ease-out)}
 .fstack{display:grid;position:relative}
 .fstack .fpanel .show{margin-bottom:0}
+.fstack .qchart{height:166px;width:100%}
+@media (max-width:600px){.fstack .qchart{height:152px}}
+.fstack .pl td{padding-block:.42rem}
 .fpanel{touch-action:pan-y;grid-area:1/1;min-width:0}
 
 .fpanel[data-off]{visibility:hidden;position:absolute;top:0;inset-inline:0}
@@ -883,7 +886,7 @@ section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(
           <div class="shot-bar" aria-hidden="true"><span>סניף חיפה</span><span>2026 מול 2025</span></div>
           <div class="shot-body">
             <div class="shot-title"><b>רווח לפי רבעון, מול אשתקד</b><span class="chips" aria-hidden="true"><span class="on">רבעון</span><span>חודש</span></span></div>
-            <svg class="qchart" viewBox="0 0 300 142" role="img" aria-label="גרף עמודות: רווח לפי רבעון, 2026 מול 2025, ורבעון רביעי כתחזית">
+            <svg class="qchart" viewBox="0 30 300 112" role="img" aria-label="גרף עמודות: רווח לפי רבעון, 2026 מול 2025, ורבעון רביעי כתחזית">
               <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--sheet)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ledger)" stroke-width="2.4"/></pattern></defs>
               <g stroke="var(--line)"><line x1="0" y1="40.5" x2="300" y2="40.5"/><line x1="0" y1="80.5" x2="300" y2="80.5"/><line x1="0" y1="120.5" x2="300" y2="120.5"/></g>
               <rect class="gbar" style="--d:0.00s" x="20" y="58" width="22" height="62" rx="3" fill="var(--ledger-soft)"/><rect class="gbar" style="--d:0.04s" x="45" y="54" width="22" height="66" rx="3" fill="var(--ledger)" /><text x="43" y="136" text-anchor="middle">Q1</text><rect class="gbar" style="--d:0.07s" x="90" y="50" width="22" height="70" rx="3" fill="var(--ledger-soft)"/><rect class="gbar" style="--d:0.11s" x="115" y="46" width="22" height="74" rx="3" fill="var(--ledger)" /><text x="113" y="136" text-anchor="middle">Q2</text><rect class="gbar" style="--d:0.14s" x="160" y="56" width="22" height="64" rx="3" fill="var(--ledger-soft)"/><rect class="gbar" style="--d:0.18s" x="185" y="49" width="22" height="71" rx="3" fill="var(--ledger)" /><text x="183" y="136" text-anchor="middle">Q3</text><rect class="gbar" style="--d:0.21s" x="230" y="42" width="22" height="78" rx="3" fill="var(--ledger-soft)"/><rect class="gbar" style="--d:0.25s" x="255" y="37" width="22" height="83" rx="3" fill="url(#hatch)" stroke="var(--ledger)" stroke-width="1.5"/><text x="253" y="136" text-anchor="middle">Q4</text>
