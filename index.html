@@ -742,7 +742,7 @@ html.menu-open{overflow:hidden}
 .ai-note a{white-space:nowrap}
 section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(3.5rem,7vw,6rem))}
 
-.wb-scene{position:relative;margin:0 0 clamp(2.5rem,5vw,3.5rem);padding:clamp(1rem,3vw,2rem) clamp(0rem,4vw,3rem) clamp(2.5rem,5vw,3.5rem);background:radial-gradient(60% 70% at 50% 45%,#E1F4EB,transparent 72%)}
+.wb-scene{-webkit-text-size-adjust:100%;text-size-adjust:100%;position:relative;margin:0 0 clamp(2.5rem,5vw,3.5rem);padding:clamp(1rem,3vw,2rem) clamp(0rem,4vw,3rem) clamp(2.5rem,5vw,3.5rem);background:radial-gradient(60% 70% at 50% 45%,#E1F4EB,transparent 72%)}
 .wb-browser{max-width:900px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 50px 90px -45px rgba(8,50,38,.6)}
 .wb-bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#EEF3F0;border-bottom:1px solid var(--line);direction:ltr}.wb-bar i{width:10px;height:10px;border-radius:50%;background:#CBD6D1}.wb-bar span{margin-left:12px;background:#fff;border-radius:6px;padding:1px 12px;font-size:11px;color:var(--muted)}
 .wb-scr{position:relative;aspect-ratio:1100/592;overflow:hidden}
@@ -769,14 +769,14 @@ section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(
 .wb-units i{position:relative;height:10px;background:#EEF4F1;border-radius:6px}.wb-units s{position:absolute;inset:0 0 0 auto;border-radius:6px}.wb-units u{position:absolute;top:-3px;bottom:-3px;right:calc(100% / 1.1);width:2px;background:var(--ink)}
 .wb-units b{text-align:left}.wb-units b.neg{color:var(--loss)}
 .wb-phone{position:absolute;bottom:0;inset-inline-end:max(-1rem,calc(50% - 600px));width:clamp(150px,17vw,200px);aspect-ratio:9/18.5;border:8px solid #1B2B27;border-radius:30px;background:#F3F8F5;box-shadow:0 30px 60px -20px rgba(8,50,38,.55);overflow:hidden}
-.wb-ph{padding:14px 10px 10px;display:flex;flex-direction:column;gap:7px;font-size:11px;line-height:1.45}
+.wb-ph{width:184px;padding:14px 10px 10px;display:flex;flex-direction:column;gap:7px;font-size:11px;line-height:1.45;transform-origin:top right;transform:scale(var(--phs,1));-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wb-pht{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}.wb-pht small{color:var(--ledger);font-weight:700;font-size:9.5px}
 .wb-m{border-radius:14px;padding:6px 9px;max-width:92%}.wb-m.me{align-self:flex-start;background:var(--ink);color:#fff}.wb-m.ai{align-self:flex-end;background:#fff;border:1px solid var(--line)}
 .wb-m.ai>b{display:inline-block;background:linear-gradient(135deg,#087F5B,#2BC48A);color:#fff;font-size:9px;border-radius:5px;padding:0 4px;margin-inline-end:3px}.wb-m.ai strong{color:var(--loss)}.wb-m.ai small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.wb-m.ok{color:var(--ledger);font-weight:700}
 .wb-mini{display:grid;grid-template-columns:34px 1fr;gap:4px 6px;align-items:center;font-size:9.5px;margin-top:6px}.wb-mini i{height:6px;width:var(--w);background:var(--c,#087F5B);border-radius:4px}
 .wb-float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 20px 40px -18px rgba(8,50,38,.45);font-size:13.5px;line-height:1.35}
 .wb-float small{display:block;color:var(--muted);font-size:11.5px}.wb-float.f1{top:clamp(.2rem,1.5vw,1rem);inset-inline-start:max(0px,calc(50% - 540px));border-inline-start:4px solid var(--loss)}
-@media (max-width:820px){.wb-scene{padding:.5rem 0 5rem}.wb-float{display:none}.wb-phone{width:112px;border-width:5px;border-radius:20px;bottom:0;inset-inline-end:.3rem}.wb-ph{font-size:8.5px;padding:10px 6px 6px;gap:5px}.wb-pht b{font-size:9.5px}.wb-mini{display:none}}
+@media (max-width:820px){.wb-bar{padding:5px 8px;gap:4px}.wb-bar i{width:6px;height:6px}.wb-bar span{font-size:9px;padding:0 8px;margin-left:6px}.wb-scene{padding:.5rem 0 5rem}.wb-float{display:none}.wb-phone{width:112px;border-width:5px;border-radius:20px;bottom:0;inset-inline-end:.3rem}}
 </style>
 </head>
 <body>
@@ -1288,7 +1288,7 @@ t.addEventListener('keydown',e=>{const i=bs.indexOf(document.activeElement);if(i
 const cur=()=>t.querySelector('[aria-selected=true]');requestAnimationFrame(()=>mv(cur()));document.fonts&&document.fonts.ready.then(()=>mv(cur()));addEventListener('resize',()=>mv(cur()));})();
 </script>
 <script>
-(()=>{const s=document.querySelector('.wb-scr');if(!s)return;const fit=()=>s.style.setProperty('--wbs',s.clientWidth/1100);fit();addEventListener('resize',fit);})();
+(()=>{const s=document.querySelector('.wb-scr');if(!s)return;const ph=document.querySelector('.wb-phone');const fit=()=>{s.style.setProperty('--wbs',s.clientWidth/1100);if(ph)ph.style.setProperty('--phs',ph.clientWidth/184)};fit();addEventListener('resize',fit);})();
 </script>
 </body>
 </html>
