@@ -411,7 +411,9 @@ footer a{color:#D7F0E4}
 
 /* ===== hero: ask anything ===== */
 .hero-ask .wrap{display:block;text-align:center;max-width:900px}
-.hero-ask h1{font-size:clamp(2.6rem,6.2vw,4.9rem);margin-bottom:1rem}
+.hero-ask h1{font-size:clamp(2.1rem,4.8vw,3.6rem);margin-bottom:1rem}
+@media (min-width:1100px){.hero-ask h1{margin-inline:-110px}}
+.hero-ask h1 span{display:block}
 .hero-ask h1 span{background:linear-gradient(90deg,#05573E,#0B9A6E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-ask .lead{margin-inline:auto;max-width:40em}
 .hero-ask .lead b{color:var(--ink);font-weight:700}
@@ -727,7 +729,7 @@ html.menu-open{overflow:hidden}
   <section class="hero hero-ask" aria-labelledby="h1">
     <canvas class="terrain" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1 id="h1">תשאלו את הדוחות שלכם <span>כל שאלה</span></h1>
+      <h1 id="h1">הרווח ירד, ואף אחד לא יודע למה. <span>עכשיו עם Whyboard יש את מי לשאול.</span></h1>
       <p class="lead"><b class="lead-def">Whyboard הוא דשבורד ניהולי עם AI, שנבנה מהדוחות שכבר יש לכם.</b> אתם ממשיכים לעבוד כרגיל, בהנהלת החשבונות, בשכר ובתקציב. אנחנו מחברים את הכל למערכת אחת ובונים לכל מנהל סניף או אגף דשבורד מפורט עם רווח, תקציב ותחזית ועוד. ומה שלא ברור, שואלים את ה־AI.</p>
       <div class="askbox" id="askbox">
         <div class="ask-in"><span class="spark">AI</span><span class="q"><span id="qtext">למה הרווח בסניף חיפה ירד באוקטובר?</span><span class="caret" aria-hidden="true"></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h13M12 6l-6 6 6 6"/></svg></span></div>
