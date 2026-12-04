@@ -182,10 +182,7 @@ footer a{color:#D7F0E4}
 .contact{display:flex;gap:1.2rem;flex-wrap:wrap}
 
 /* floating whatsapp on mobile */
-.wa-float{display:none}
 @media (max-width:640px){
-  .wa-float{display:flex;position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:6;width:56px;height:56px;border-radius:50%;background:var(--ledger);color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .wa-float svg{width:28px;height:28px}
   .top .btn{min-height:40px;padding:.45rem .9rem;font-size:.95rem}
 }
 
@@ -279,7 +276,6 @@ footer a{color:#D7F0E4}
   .js .top5 .fill{transform-origin:right;animation:grow-x .8s 1.35s var(--ease-out) both}
   .js .top5 li:nth-child(2) .fill{animation-delay:1.41s}.js .top5 li:nth-child(3) .fill{animation-delay:1.46s}.js .top5 li:nth-child(4) .fill{animation-delay:1.5s}.js .top5 li:nth-child(5) .fill{animation-delay:1.53s}
   .js .flag{animation:rise .6s 1.9s var(--ease-out) both}
-  .js .wa-float{animation:rise .5s 2.2s var(--ease-out) both}
 
   /* scroll reveals: fire once, each section has its own meaning */
   .js .steps::before{transform:scaleX(0);transition:transform 1.1s var(--ease-in-out)}
@@ -465,7 +461,6 @@ footer a{color:#D7F0E4}
   .hb .f{transform-origin:right;animation:grow-x .8s var(--ease-out) both}
   .js .hero-ask h1{animation:rise-clip .9s var(--ease-out) both}
   .js .hero-ask .lead{animation:rise .7s .14s var(--ease-out) both}
-  .js .askbox{animation:rise .8s .26s var(--ease-out) both}
   .js .hero-ask .actions{animation:rise .6s .6s var(--ease-out) both}
 }
 
@@ -778,6 +773,48 @@ section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(
 .wb-mini{display:grid;grid-template-columns:34px 1fr;gap:4px 6px;align-items:center;font-size:9.5px;margin-top:6px}.wb-mini i{height:6px;width:var(--w);background:var(--c,#087F5B);border-radius:4px}
 .wb-float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 20px 40px -18px rgba(8,50,38,.45);font-size:13.5px;line-height:1.35}
 .wb-float small{display:block;color:var(--muted);font-size:11.5px}.wb-float.f1{top:6px;inset-inline-start:30px;border-inline-start:4px solid var(--loss)}
+.ans.dim>*{opacity:.32;transition:opacity .3s}
+.think{display:none;gap:4px;align-items:center;margin-inline-start:auto;padding:0 .4rem}
+.askbox.is-thinking .think{display:inline-flex}
+.think i{width:6px;height:6px;border-radius:50%;background:var(--ledger);animation:think-b 1s infinite}
+.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes think-b{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.think i{animation:none;opacity:.7}}
+.pb-tabs button{color:#5F766E}
+.pb-trip small{color:#5F766E}
+
+/* hero B: copy on the right, dashboard + phone on the left */
+.hero-ask .wrap{max-width:1300px;text-align:start}
+.hs-b{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(1rem,3vw,2.5rem);align-items:center}
+.hero-ask .hs-b h1{font-size:clamp(2rem,3.3vw,3rem);line-height:1.1;margin-inline:0;text-align:start}
+.hero-ask .hs-b .lead{margin-inline:0;font-size:1.05rem;text-align:start;text-wrap:pretty}
+.hs-b .wb-scene{margin:0}
+@media (min-width:901px){.hero-ask{padding-block:clamp(2.5rem,5vw,4rem) clamp(2rem,4vw,3rem)}}
+@media (max-width:900px){.hs-b{grid-template-columns:1fr}}
+.hs-cta{display:flex;gap:.6rem .8rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem}
+@media (hover:hover){
+      }
+/* AI section: copy next to the live Q&A */
+.ai .ai-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;align-items:center}
+.ai-demo .askbox{margin:0;max-width:none}
+.ai-demo-note{margin:.7rem 0 0;font-size:.85rem;color:var(--muted);text-align:center}
+@media (max-width:900px){.ai .ai-grid{grid-template-columns:1fr!important}}
+.hs-cta{--cta-h:40px}
+.cta-talk,.cta-ask{display:inline-flex;align-items:center;height:var(--cta-h);border-radius:999px;text-decoration:none;font-weight:700;box-sizing:border-box}
+.cta-talk{position:relative;overflow:hidden;isolation:isolate;gap:.65rem;padding-inline:.25rem 1rem;color:#fff;font-size:.9rem;font-weight:600;background:linear-gradient(135deg,#087F5B,#2BC48A);box-shadow:0 6px 14px -10px rgba(8,127,91,.7);transition:transform .2s,box-shadow .2s}
+.cta-talk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(120%);animation:cta-shine 3.5s 1.2s infinite}
+@keyframes cta-shine{0%{transform:translateX(120%)}35%,100%{transform:translateX(-120%)}}
+.cta-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2)}
+.cta-ic svg{width:15px;height:15px}
+.cta-ask{gap:.45rem;padding-inline:.25rem .25rem;font-size:.9rem;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:500;box-shadow:none;transition:border-color .2s}
+.cta-ai{display:grid;place-items:center;min-width:1.75rem;height:1.3rem;margin-inline-start:.25rem;padding:0 .4rem;border-radius:7px;background:linear-gradient(135deg,#087F5B,#2BC48A);color:#fff;font-size:.66rem;font-weight:800}
+.cta-q{padding-inline-end:.8rem}
+.cta-go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ledger);color:#fff;transition:transform .3s var(--ease-out)}
+.cta-go svg{width:14px;height:14px}
+@media (hover:hover){.cta-talk:hover{transform:translateY(-1px);box-shadow:0 10px 20px -12px rgba(8,127,91,.8)}.cta-ask:hover{border-color:var(--ledger)}.cta-ask:hover .cta-go{transform:translateX(-3px)}}
+.cta-talk:focus-visible,.cta-ask:focus-visible{outline:3px solid var(--ledger);outline-offset:3px}
+@media (max-width:900px){.hs-b .hs-cta{display:none}}
+@media (prefers-reduced-motion:reduce){.cta-talk::after{animation:none}}
 </style>
 </head>
 <body>
@@ -812,14 +849,31 @@ section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(
 <main id="main">
   <section class="hero hero-ask" aria-labelledby="h1">
     <canvas class="terrain" aria-hidden="true"></canvas>
-    <div class="wrap">
+    <div class="wrap"><div class="hs-b"><div class="hs-txt">
       <h1 id="h1">הרווח ירד, ואף אחד לא יודע למה. <span>עכשיו עם Whyboard יש את מי לשאול.</span></h1>
-      <p class="lead"><b class="lead-def">Whyboard הוא דשבורד ניהולי עם AI, שנבנה מהדוחות שכבר יש לכם.</b> אתם ממשיכים לעבוד כרגיל, בהנהלת החשבונות, בשכר ובתקציב. אנחנו מחברים את הכל למערכת אחת ובונים לכל מנהל סניף או אגף דשבורד מפורט עם רווח, תקציב ותחזית ועוד. ומה שלא ברור, שואלים את ה־AI.</p>
-      <div class="askbox" id="askbox">
-        <div class="ask-in"><span class="spark">AI</span><span class="q"><span id="qtext">למה הרווח בסניף חיפה ירד באוקטובר?</span><span class="caret" aria-hidden="true"></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h13M12 6l-6 6 6 6"/></svg></span></div>
-        <div class="ans" id="ans"></div>
-      </div>
-      <p class="hero-note">הנהלת חשבונות, ERP, תמחיר, שכר, תקציב או גיליונות שמנוהלים ידנית: אנחנו מתאימים את עצמנו למה שיש לכם. התשובות בדוגמה מבוססות על נתוני דמה.</p>
+      <p class="lead"><b class="lead-def">Whyboard הוא דשבורד ניהולי עם AI, שנבנה מהדוחות שכבר יש לכם.</b> אתם ממשיכים לעבוד כרגיל, ואנחנו בונים לכל מנהל סניף או אגף דשבורד עם רווח, תקציב ותחזית.</p>
+      <div class="hs-cta">
+        <a class="cta-talk" href="#contact"><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>בואו נדבר</a>
+        <a class="cta-ask" href="#ai"><span class="cta-ai" aria-hidden="true">AI</span><span class="cta-q">איך הסוכן עובד?</span><span class="cta-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11 6l-6 6 6 6"/></svg></span></a>
+      </div></div>
+      <figure class="wb-scene" aria-label="המחשה: דשבורד של כל הארגון, עם מדדים מול תכנון, מגמה חודשית, פילוח הוצאות וביצוע לפי יחידה, ולצידו שיחה עם הסוכן בטלפון. נתוני דמה."><div class="wb-stage">
+        <div class="wb-browser" aria-hidden="true"><div class="wb-bar"><i></i><i></i><i></i><span>whyboard.app</span></div><div class="wb-scr"><div class="wb-c"><div class="wb-app">
+<div class="wb-hd"><div><button class="wb-unit" type="button" tabindex="-1">כל הארגון <span>▾</span></button><p>הדוח הופק 01.11.2026 · עודכן אוטומטית הבוקר, 06:00</p></div>
+<div class="wb-acts"><span class="wb-seg"><i class="on">מתחילת שנה</i><i>חודש</i><i>רבעון</i></span><span class="wb-btn">PDF</span><span class="wb-btn">שיתוף</span><span class="wb-btn ai">שאלו את ה־AI</span></div></div>
+<div class="wb-kpis"><div><small>הכנסות</small><b>₪9.04M</b><em>תכנון ₪9.30M</em></div><div><small>הוצאות</small><b>₪8.90M</b><em>תכנון ₪8.75M</em></div><div><small>רווח</small><b>₪140K</b><em class="dn">▼ 9% מול התכנון</em></div><div><small>ביצוע מול תכנון שנתי</small><b>81%</b><div class="wb-pg"><i style="width:81%"></i><s style="right:83%"></s></div></div></div>
+<div class="wb-r2"><div class="wb-card"><div class="wb-ch"><b>הכנסות והוצאות לפי חודש</b><span class="wb-lgd"><i style="background:#087F5B"></i>הכנסות <i style="background:#B4452F"></i>הוצאות</span></div><svg class="wb-tr" viewBox="0 0 560 180" aria-hidden="true"><defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#087F5B" stop-opacity=".18"/><stop offset="1" stop-color="#087F5B" stop-opacity="0"/></linearGradient></defs><g class="gr"><line x1="30" x2="546" y1="22" y2="22"/><line x1="30" x2="546" y1="61" y2="61"/><line x1="30" x2="546" y1="100" y2="100"/><line x1="30" x2="546" y1="139" y2="139"/><line x1="30" x2="546" y1="158" y2="158"/></g>
+<rect x="460.2" y="12" width="101.8" height="146" rx="6" fill="#F3F8F5"/><text class="fc" x="507.1" y="24">תחזית</text>
+<path d="M30.0,158 L30.0,111.4 L76.9,123.0 L123.8,95.8 L170.7,80.3 L217.6,88.1 L264.5,64.7 L311.5,57.0 L358.4,76.4 L405.3,84.2 L452.2,68.6 L452.2,158 Z" fill="url(#wbg)"/>
+<polyline points="30.0,111.4 76.9,123.0 123.8,95.8 170.7,80.3 217.6,88.1 264.5,64.7 311.5,57.0 358.4,76.4 405.3,84.2 452.2,68.6" class="l1"/><polyline points="452.2,68.6 499.1,60.9 546.0,37.5" class="l1 d"/><polyline points="30.0,134.7 76.9,138.6 123.8,119.1 170.7,107.5 217.6,111.4 264.5,95.8 311.5,80.3 358.4,91.9 405.3,95.8 452.2,78.3" class="l2"/><polyline points="452.2,78.3 499.1,80.3 546.0,64.7" class="l2 d"/>
+<circle cx="452.2" cy="68.6" r="4" class="p1"/><circle cx="452.2" cy="78.3" r="4" class="p2"/>
+<g class="lb"><text x="30.0" y="175">ינו</text><text x="76.9" y="175">פבר</text><text x="123.8" y="175">מרץ</text><text x="170.7" y="175">אפר</text><text x="217.6" y="175">מאי</text><text x="264.5" y="175">יונ</text><text x="311.5" y="175">יול</text><text x="358.4" y="175">אוג</text><text x="405.3" y="175">ספט</text><text x="452.2" y="175">אוק</text><text x="499.1" y="175">נוב</text><text x="546.0" y="175">דצמ</text></g></svg></div>
+<div class="wb-card"><div class="wb-ch"><b>לאן הכסף הולך</b></div><div class="wb-pw"><svg class="wb-pie" viewBox="0 0 42 42" aria-hidden="true"><circle r="15.915" cx="21" cy="21" fill="none" stroke="#087F5B" stroke-width="6" stroke-dasharray="46 54" stroke-dashoffset="25"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9DCC5" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="-21"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#2BC48A" stroke-width="6" stroke-dasharray="15 85" stroke-dashoffset="-39"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#9AA9B4" stroke-width="6" stroke-dasharray="9 91" stroke-dashoffset="-54"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#C9D2D8" stroke-width="6" stroke-dasharray="7 93" stroke-dashoffset="-63"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#E3E8EB" stroke-width="6" stroke-dasharray="5 95" stroke-dashoffset="-70"/></svg><div class="wb-pc"><b>₪8.9M</b><small>הוצאות</small></div></div><ul class="wb-leg"><li><i style="background:#087F5B"></i>שכר<b>46%</b></li><li><i style="background:#A9DCC5"></i>שכירות<b>18%</b></li><li><i style="background:#2BC48A"></i>מלאי<b>15%</b></li><li><i style="background:#9AA9B4"></i>שיווק<b>9%</b></li><li><i style="background:#C9D2D8"></i>אחזקה<b>7%</b></li></ul></div></div>
+<div class="wb-card"><div class="wb-ch"><b>ביצוע מול תכנון, לפי יחידה</b><span class="wb-lgd"><i class="mk"></i>תכנון</span></div><ul class="wb-units"><li><span>חיפה</span><i><s style="width:95%;background:#087F5B"></s><u></u></i><b class="">104%</b></li><li><span>נתניה</span><i><s style="width:56%;background:#B4452F"></s><u></u></i><b class="neg">62%</b></li><li><span>רחובות</span><i><s style="width:94%;background:#087F5B"></s><u></u></i><b class="">103%</b></li><li><span>לוגיסטיקה</span><i><s style="width:80%;background:#B4452F"></s><u></u></i><b class="neg">88%</b></li><li><span>מטה</span><i><s style="width:89%;background:#087F5B"></s><u></u></i><b class="">98%</b></li></ul></div>
+</div></div></div></div>
+        <div class="wb-phone" aria-hidden="true"><div class="wb-ph"><div class="wb-pht"><b>סניף נתניה</b><small>שיחה עם הסוכן</small></div><div class="wb-m me">למה הרווח בנתניה ירד באוקטובר?</div><div class="wb-m ai"><b>AI</b> רוב הפער מהשכר: <strong>14% מעל התכנון</strong>, שלושה חודשים ברצף.<div class="wb-mini"><span>שכר</span><i style="--w:92%;--c:#B4452F"></i><span>מלאי</span><i style="--w:62%"></i><span>שכירות</span><i style="--w:58%"></i></div><small>מקור: דוח 01.11.2026</small></div><div class="wb-m me">תבנה מזה דוח למנהל הסניף</div><div class="wb-m ai ok">✓ הדוח מוכן לשליחה</div></div></div>
+        <div class="wb-float f1" aria-hidden="true"><small>התראה</small><b>נתניה: רווח ▼38% מול התכנון</b></div>
+      </div></figure></div>
+
     </div>
   </section>
 
@@ -896,23 +950,7 @@ section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(
         <p class="lead">איפה אנחנו מול התקציב, מה השתנה מאשתקד, ולאן הכסף הולך.</p>
         <p class="demo-note">צילומי המסך מציגים נתוני דמה.</p>
       </div>
-      <figure class="wb-scene" aria-label="המחשה: דשבורד של כל הארגון, עם מדדים מול תכנון, מגמה חודשית, פילוח הוצאות וביצוע לפי יחידה, ולצידו שיחה עם הסוכן בטלפון. נתוני דמה."><div class="wb-stage">
-        <div class="wb-browser" aria-hidden="true"><div class="wb-bar"><i></i><i></i><i></i><span>whyboard.app</span></div><div class="wb-scr"><div class="wb-c"><div class="wb-app">
-<div class="wb-hd"><div><button class="wb-unit" type="button" tabindex="-1">כל הארגון <span>▾</span></button><p>הדוח הופק 01.11.2026 · עודכן אוטומטית הבוקר, 06:00</p></div>
-<div class="wb-acts"><span class="wb-seg"><i class="on">מתחילת שנה</i><i>חודש</i><i>רבעון</i></span><span class="wb-btn">PDF</span><span class="wb-btn">שיתוף</span><span class="wb-btn ai">שאלו את ה־AI</span></div></div>
-<div class="wb-kpis"><div><small>הכנסות</small><b>₪9.04M</b><em>תכנון ₪9.30M</em></div><div><small>הוצאות</small><b>₪8.90M</b><em>תכנון ₪8.75M</em></div><div><small>רווח</small><b>₪140K</b><em class="dn">▼ 9% מול התכנון</em></div><div><small>ביצוע מול תכנון שנתי</small><b>81%</b><div class="wb-pg"><i style="width:81%"></i><s style="right:83%"></s></div></div></div>
-<div class="wb-r2"><div class="wb-card"><div class="wb-ch"><b>הכנסות והוצאות לפי חודש</b><span class="wb-lgd"><i style="background:#087F5B"></i>הכנסות <i style="background:#B4452F"></i>הוצאות</span></div><svg class="wb-tr" viewBox="0 0 560 180" aria-hidden="true"><defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#087F5B" stop-opacity=".18"/><stop offset="1" stop-color="#087F5B" stop-opacity="0"/></linearGradient></defs><g class="gr"><line x1="30" x2="546" y1="22" y2="22"/><line x1="30" x2="546" y1="61" y2="61"/><line x1="30" x2="546" y1="100" y2="100"/><line x1="30" x2="546" y1="139" y2="139"/><line x1="30" x2="546" y1="158" y2="158"/></g>
-<rect x="460.2" y="12" width="101.8" height="146" rx="6" fill="#F3F8F5"/><text class="fc" x="507.1" y="24">תחזית</text>
-<path d="M30.0,158 L30.0,111.4 L76.9,123.0 L123.8,95.8 L170.7,80.3 L217.6,88.1 L264.5,64.7 L311.5,57.0 L358.4,76.4 L405.3,84.2 L452.2,68.6 L452.2,158 Z" fill="url(#wbg)"/>
-<polyline points="30.0,111.4 76.9,123.0 123.8,95.8 170.7,80.3 217.6,88.1 264.5,64.7 311.5,57.0 358.4,76.4 405.3,84.2 452.2,68.6" class="l1"/><polyline points="452.2,68.6 499.1,60.9 546.0,37.5" class="l1 d"/><polyline points="30.0,134.7 76.9,138.6 123.8,119.1 170.7,107.5 217.6,111.4 264.5,95.8 311.5,80.3 358.4,91.9 405.3,95.8 452.2,78.3" class="l2"/><polyline points="452.2,78.3 499.1,80.3 546.0,64.7" class="l2 d"/>
-<circle cx="452.2" cy="68.6" r="4" class="p1"/><circle cx="452.2" cy="78.3" r="4" class="p2"/>
-<g class="lb"><text x="30.0" y="175">ינו</text><text x="76.9" y="175">פבר</text><text x="123.8" y="175">מרץ</text><text x="170.7" y="175">אפר</text><text x="217.6" y="175">מאי</text><text x="264.5" y="175">יונ</text><text x="311.5" y="175">יול</text><text x="358.4" y="175">אוג</text><text x="405.3" y="175">ספט</text><text x="452.2" y="175">אוק</text><text x="499.1" y="175">נוב</text><text x="546.0" y="175">דצמ</text></g></svg></div>
-<div class="wb-card"><div class="wb-ch"><b>לאן הכסף הולך</b></div><div class="wb-pw"><svg class="wb-pie" viewBox="0 0 42 42" aria-hidden="true"><circle r="15.915" cx="21" cy="21" fill="none" stroke="#087F5B" stroke-width="6" stroke-dasharray="46 54" stroke-dashoffset="25"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#A9DCC5" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="-21"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#2BC48A" stroke-width="6" stroke-dasharray="15 85" stroke-dashoffset="-39"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#9AA9B4" stroke-width="6" stroke-dasharray="9 91" stroke-dashoffset="-54"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#C9D2D8" stroke-width="6" stroke-dasharray="7 93" stroke-dashoffset="-63"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="#E3E8EB" stroke-width="6" stroke-dasharray="5 95" stroke-dashoffset="-70"/></svg><div class="wb-pc"><b>₪8.9M</b><small>הוצאות</small></div></div><ul class="wb-leg"><li><i style="background:#087F5B"></i>שכר<b>46%</b></li><li><i style="background:#A9DCC5"></i>שכירות<b>18%</b></li><li><i style="background:#2BC48A"></i>מלאי<b>15%</b></li><li><i style="background:#9AA9B4"></i>שיווק<b>9%</b></li><li><i style="background:#C9D2D8"></i>אחזקה<b>7%</b></li></ul></div></div>
-<div class="wb-card"><div class="wb-ch"><b>ביצוע מול תכנון, לפי יחידה</b><span class="wb-lgd"><i class="mk"></i>תכנון</span></div><ul class="wb-units"><li><span>חיפה</span><i><s style="width:95%;background:#087F5B"></s><u></u></i><b class="">104%</b></li><li><span>נתניה</span><i><s style="width:56%;background:#B4452F"></s><u></u></i><b class="neg">62%</b></li><li><span>רחובות</span><i><s style="width:94%;background:#087F5B"></s><u></u></i><b class="">103%</b></li><li><span>לוגיסטיקה</span><i><s style="width:80%;background:#B4452F"></s><u></u></i><b class="neg">88%</b></li><li><span>מטה</span><i><s style="width:89%;background:#087F5B"></s><u></u></i><b class="">98%</b></li></ul></div>
-</div></div></div></div>
-        <div class="wb-phone" aria-hidden="true"><div class="wb-ph"><div class="wb-pht"><b>סניף נתניה</b><small>שיחה עם הסוכן</small></div><div class="wb-m me">למה הרווח בנתניה ירד באוקטובר?</div><div class="wb-m ai"><b>AI</b> רוב הפער מהשכר: <strong>14% מעל התכנון</strong>, שלושה חודשים ברצף.<div class="wb-mini"><span>שכר</span><i style="--w:92%;--c:#B4452F"></i><span>מלאי</span><i style="--w:62%"></i><span>שכירות</span><i style="--w:58%"></i></div><small>מקור: דוח 01.11.2026</small></div><div class="wb-m me">תבנה מזה דוח למנהל הסניף</div><div class="wb-m ai ok">✓ הדוח מוכן לשליחה</div></div></div>
-        <div class="wb-float f1" aria-hidden="true"><small>התראה</small><b>נתניה: רווח ▼38% מול התכנון</b></div>
-      </div></figure>
+
       <div class="ftabs" role="tablist" aria-label="מסכים לדוגמה"><button class="ftab" role="tab" type="button" id="ft0" aria-controls="fp0" aria-selected="true">רווח והפסד</button><button class="ftab" role="tab" type="button" id="ft1" aria-controls="fp1" aria-selected="false">השוואת תקופות</button><button class="ftab" role="tab" type="button" id="ft2" aria-controls="fp2" aria-selected="false">פילוח הוצאות</button></div>
       <div class="fstack"><div class="fpanel" role="tabpanel" id="fp0" aria-labelledby="ft0">
       <div class="show">
@@ -994,6 +1032,13 @@ section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(
         </ul>
         <p class="ai-note">את הסוכן מגדירים בשיחה נפרדת, בגלל פרטיות ותמחור. <a href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%95%D7%9B%D7%9F%20%D7%94-AI%20%D7%A9%D7%9C%20Whyboard" rel="noopener">לתיאום שיחה</a></p>
       </div>
+      <div class="ai-demo">
+      <div class="askbox" id="askbox">
+        <div class="ask-in"><span class="spark">AI</span><span class="q"><span id="qtext">למה הרווח בסניף חיפה ירד באוקטובר?</span><span class="caret" aria-hidden="true"></span></span><span class="think" aria-hidden="true"><i></i><i></i><i></i></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h13M12 6l-6 6 6 6"/></svg></span></div>
+        <div class="ans" id="ans"><div><p>הרווח ירד ב-<b class="num">₪46K</b> מספטמבר. רוב הפער מהשכר: <b class="num">₪212K</b> מול תקציב של <b class="num">₪186K</b>, שלושה חודשים ברצף. ההכנסות כמעט לא השתנו.</p><span class="src">מבוסס על הדוח מ-01.11.2026, נתוני דמה</span></div><div class="viz"><p class="viz-t">שכר מול תקציב</p><ul class="hb"><li class="hot"><span>חיפה</span><span class="t"><span class="f" style="width:96%"></span></span><b class="num">114%</b></li><li class=""><span>נתניה</span><span class="t"><span class="f" style="width:78%"></span></span><b class="num">97%</b></li><li class=""><span>רחובות</span><span class="t"><span class="f" style="width:72%"></span></span><b class="num">93%</b></li></ul></div></div>
+      </div>
+        <p class="ai-demo-note">שאלות לדוגמה, נתוני דמה. מתחלפות לבד.</p>
+      </div>
     </div>
   </section>
 
@@ -1061,9 +1106,6 @@ section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/972507117346?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20Whyboard" rel="noopener" aria-label="לשיחה בוואטסאפ">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-</a>
 <script>
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1107,28 +1149,28 @@ section[id]:not(#ai){scroll-margin-top:calc(clamp(1.4rem,3.4vw,2.75rem) - clamp(
   if(qtext&&ans){
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const render=i=>{const x=Q[i];
-      ans.innerHTML=`<div><p>${x.a}</p><span class="src">מבוסס על הדוח מ-01.11.2026</span></div><div class="viz"><p class="viz-t">${x.t}</p>${x.pie?pie(x.pie):`<ul class="hb">${x.rows.map(r=>`<li class="${r[3]?'hot':''}"><span>${r[0]}</span><span class="t"><span class="f" style="width:${r[1]}%"></span></span><b class="num">${r[2]}</b></li>`).join('')}</ul>`}</div>`};
+      ans.innerHTML=`<div><p>${x.a}</p><span class="src">מבוסס על הדוח מ-01.11.2026, נתוני דמה</span></div><div class="viz"><p class="viz-t">${x.t}</p>${x.pie?pie(x.pie):`<ul class="hb">${x.rows.map(r=>`<li class="${r[3]?'hot':''}"><span>${r[0]}</span><span class="t"><span class="f" style="width:${r[1]}%"></span></span><b class="num">${r[2]}</b></li>`).join('')}</ul>`}</div>`};
     // donut: one circle per slice, drawn with stroke dashes on a circumference of 100
     const PC=['#05573E','#087F5B','#2BC48A','#A9DCC5'];
     const pie=d=>{let o=0;const arcs=d.map((p,k)=>{const c=`<circle r="15.915" cx="20" cy="20" fill="none" stroke="${PC[k]}" stroke-width="7" stroke-dasharray="${p[1]} ${100-p[1]}" stroke-dashoffset="${25-o}" style="animation-delay:${k*.12}s"/>`;o+=p[1];return c}).join('');
       return `<div class="pie"><svg viewBox="0 0 40 40" aria-hidden="true">${arcs}</svg><ul>${d.map((p,k)=>`<li><i style="background:${PC[k]}"></i><span>${p[0]}</span><b class="num">${p[1]}%</b></li>`).join('')}</ul></div>`};
     // the demo plays on its own: type the question, pause, reveal the answer, leave it up long enough to read, then move on
-    const PAUSE=1500,REVEAL=800,read=()=>5000;
+    const PAUSE=900,REVEAL=800,read=()=>5000;
     let cur=0,timer=null,typing=null,inView=true;
     new IntersectionObserver(es=>{inView=es[0].isIntersecting}).observe(document.getElementById('askbox'));
     const next=()=>{if(inView&&!document.hidden)show((cur+1)%Q.length);else timer=setTimeout(next,1000)};
+    const box=document.getElementById('askbox');
     const show=i=>{cur=i;clearTimeout(timer);clearInterval(typing);
-      ans.classList.add('out');qtext.textContent='';let n=0;const str=Q[i].q;
-      typing=setInterval(()=>{qtext.textContent=str.slice(0,++n);if(n>=str.length){clearInterval(typing);
-        ans.innerHTML='<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>';ans.classList.remove('out');
-        timer=setTimeout(()=>{ans.classList.add('out');timer=setTimeout(()=>{render(i);ans.classList.remove('out');timer=setTimeout(next,REVEAL+read(i))},300)},PAUSE)}},38)};
+      ans.classList.add('dim');qtext.textContent='';let n=0;const str=Q[i].q;
+      typing=setInterval(()=>{qtext.textContent=str.slice(0,++n);if(n>=str.length){clearInterval(typing);box.classList.add('is-thinking');
+        timer=setTimeout(()=>{ans.classList.add('out');timer=setTimeout(()=>{box.classList.remove('is-thinking');render(i);ans.classList.remove('out','dim');timer=setTimeout(next,REVEAL+read(i))},300)},PAUSE)}},38)};
     // keep the box one height: reserve the tallest answer at this width, so the dots and the answers never make it jump
     const qbox=qtext.parentElement;
     const fit=()=>{ans.style.minHeight='';qbox.style.minHeight='';let h=0,qh=0;const keep=ans.innerHTML,kq=qtext.textContent;
       Q.forEach((x,k)=>{render(k);h=Math.max(h,Math.ceil(ans.getBoundingClientRect().height));qtext.textContent=x.q;qh=Math.max(qh,Math.ceil(qbox.getBoundingClientRect().height))});
       ans.innerHTML=keep;qtext.textContent=kq;ans.style.minHeight=h+'px';qbox.style.minHeight=qh+'px'};
     let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fit()}});
-    qtext.textContent=Q[0].q;render(0);rw=innerWidth;fit();if(document.fonts)document.fonts.ready.then(fit);
+    rw=innerWidth;fit();if(document.fonts)document.fonts.ready.then(fit);
     if(reduce)setInterval(()=>{cur=(cur+1)%Q.length;qtext.textContent=Q[cur].q;render(cur)},9000);
     else timer=setTimeout(next,REVEAL+read(0));
   }
